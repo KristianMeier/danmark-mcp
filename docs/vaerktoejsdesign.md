@@ -117,3 +117,11 @@ Målinger pr. opgave: korrekt svar (check-funktion mod facit hentet direkte fra 
 - **Ét værktøj pr. tabel eller pr. emne:** 2.316 tabeller ville sprænge værktøjslisten.
 - **Generisk "kald hvilket som helst endpoint":** dårlige fejl, ingen validering, rå svar.
 - **Auto-oversættelse af alle navne uden at sige det:** skjuler fejl. Vi oversætter kun entydige navne og skriver det altid i svaret.
+
+## Ændringer under implementeringen (fase 2)
+
+- **Søgeindeks:** bygges fra ét kald til `subjects` med `recursive` og `includeTables`. Det giver alle aktive tabeller med emnesti i ét svar (1,5 MB, caches i 24 timer). Værditekster indekseres ikke.
+- **Rangering:** vægtet term-match med IDF pr. term (inkl. synonymer), delordsmatch (0,7), "falske venner" ("ledig" ≠ "ledige stillinger"), løft for korte titler, ×1,5 for ca. 25 kernetabeller og ×1,4 for tabeller med områdevariabel, når forespørgslen nævner et område eller ordet "kommune".
+- **get_data:** grænse på 5.000 celler, tjekket før kaldet. Tid accepterer også `latest:N` og årstal (udvides til alle perioder i året). 4-cifrede DAGI-koder (`0751`) accepteres og oversættes. Lange serier (>12 perioder, ≤6 serier) vises med tid som rækker plus opsummering med årsgennemsnit.
+- **Kun tekst:** `structured_output=False` på alle værktøjer (SDK 2.x laver ellers struktureret output af `str`).
+- **find_area_code** er annoteret `open_world_hint=False`, fordi den ikke kalder noget API.
