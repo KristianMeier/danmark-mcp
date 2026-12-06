@@ -1,0 +1,34 @@
+[project]
+name = "danmark-mcp"
+version = "0.1.0"
+description = "MCP-server med danske offentlige data: Danmarks Statistik, DMI, adresser og CVR"
+readme = "README.md"
+authors = [
+    { name = "KristianMeier", email = "85857919+KristianMeier@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "diskcache>=5.6.3",
+    "httpx>=0.29.0",
+    "mcp>=2.3",
+    "polars>=2.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.9,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+]
+
+[project.scripts]
+danmark-mcp = "danmark_mcp.server:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
