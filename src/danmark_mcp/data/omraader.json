@@ -94,693 +94,891 @@
   "name": "København",
   "type": "kommune",
   "dagi": "0101",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.7041,
+  "lon": 12.4939
  },
  {
   "dst": "147",
   "name": "Frederiksberg",
   "type": "kommune",
   "dagi": "0147",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.6794,
+  "lon": 12.5237
  },
  {
   "dst": "151",
   "name": "Ballerup",
   "type": "kommune",
   "dagi": "0151",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.7278,
+  "lon": 12.3684
  },
  {
   "dst": "153",
   "name": "Brøndby",
   "type": "kommune",
   "dagi": "0153",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.645,
+  "lon": 12.4044
  },
  {
   "dst": "155",
   "name": "Dragør",
   "type": "kommune",
   "dagi": "0155",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.5938,
+  "lon": 12.6502
  },
  {
   "dst": "157",
   "name": "Gentofte",
   "type": "kommune",
   "dagi": "0157",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.751,
+  "lon": 12.5507
  },
  {
   "dst": "159",
   "name": "Gladsaxe",
   "type": "kommune",
   "dagi": "0159",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.7399,
+  "lon": 12.4762
  },
  {
   "dst": "161",
   "name": "Glostrup",
   "type": "kommune",
   "dagi": "0161",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.696,
+  "lon": 12.4092
  },
  {
   "dst": "163",
   "name": "Herlev",
   "type": "kommune",
   "dagi": "0163",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.7414,
+  "lon": 12.4258
  },
  {
   "dst": "165",
   "name": "Albertslund",
   "type": "kommune",
   "dagi": "0165",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.685,
+  "lon": 12.3523
  },
  {
   "dst": "167",
   "name": "Hvidovre",
   "type": "kommune",
   "dagi": "0167",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.6314,
+  "lon": 12.4685
  },
  {
   "dst": "169",
   "name": "Høje-Taastrup",
   "type": "kommune",
   "dagi": "0169",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.667,
+  "lon": 12.2578
  },
  {
   "dst": "173",
   "name": "Lyngby-Taarbæk",
   "type": "kommune",
   "dagi": "0173",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.7832,
+  "lon": 12.5113
  },
  {
   "dst": "175",
   "name": "Rødovre",
   "type": "kommune",
   "dagi": "0175",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.6818,
+  "lon": 12.4487
  },
  {
   "dst": "183",
   "name": "Ishøj",
   "type": "kommune",
   "dagi": "0183",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.6224,
+  "lon": 12.3345
  },
  {
   "dst": "185",
   "name": "Tårnby",
   "type": "kommune",
   "dagi": "0185",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.5951,
+  "lon": 12.5513
  },
  {
   "dst": "187",
   "name": "Vallensbæk",
   "type": "kommune",
   "dagi": "0187",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.6385,
+  "lon": 12.3657
  },
  {
   "dst": "190",
   "name": "Furesø",
   "type": "kommune",
   "dagi": "0190",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.7854,
+  "lon": 12.3712
  },
  {
   "dst": "201",
   "name": "Allerød",
   "type": "kommune",
   "dagi": "0201",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.8519,
+  "lon": 12.3152
  },
  {
   "dst": "210",
   "name": "Fredensborg",
   "type": "kommune",
   "dagi": "0210",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.9425,
+  "lon": 12.4471
  },
  {
   "dst": "217",
   "name": "Helsingør",
   "type": "kommune",
   "dagi": "0217",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 56.0491,
+  "lon": 12.4817
  },
  {
   "dst": "219",
   "name": "Hillerød",
   "type": "kommune",
   "dagi": "0219",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.9343,
+  "lon": 12.2595
  },
  {
   "dst": "223",
   "name": "Hørsholm",
   "type": "kommune",
   "dagi": "0223",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.8888,
+  "lon": 12.5115
  },
  {
   "dst": "230",
   "name": "Rudersdal",
   "type": "kommune",
   "dagi": "0230",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.8347,
+  "lon": 12.4757
  },
  {
   "dst": "240",
   "name": "Egedal",
   "type": "kommune",
   "dagi": "0240",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.7861,
+  "lon": 12.2145
  },
  {
   "dst": "250",
   "name": "Frederikssund",
   "type": "kommune",
   "dagi": "0250",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.7819,
+  "lon": 11.9728
  },
  {
   "dst": "253",
   "name": "Greve",
   "type": "kommune",
   "dagi": "0253",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.5855,
+  "lon": 12.2457
  },
  {
   "dst": "259",
   "name": "Køge",
   "type": "kommune",
   "dagi": "0259",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.4573,
+  "lon": 12.0725
  },
  {
   "dst": "260",
   "name": "Halsnæs",
   "type": "kommune",
   "dagi": "0260",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.9957,
+  "lon": 12.0027
  },
  {
   "dst": "265",
   "name": "Roskilde",
   "type": "kommune",
   "dagi": "0265",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.6224,
+  "lon": 12.1073
  },
  {
   "dst": "269",
   "name": "Solrød",
   "type": "kommune",
   "dagi": "0269",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.5327,
+  "lon": 12.1791
  },
  {
   "dst": "270",
   "name": "Gribskov",
   "type": "kommune",
   "dagi": "0270",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 56.0644,
+  "lon": 12.2864
  },
  {
   "dst": "306",
   "name": "Odsherred",
   "type": "kommune",
   "dagi": "0306",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.8513,
+  "lon": 11.6007
  },
  {
   "dst": "316",
   "name": "Holbæk",
   "type": "kommune",
   "dagi": "0316",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.6701,
+  "lon": 11.5459
  },
  {
   "dst": "320",
   "name": "Faxe",
   "type": "kommune",
   "dagi": "0320",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.2739,
+  "lon": 12.0936
  },
  {
   "dst": "326",
   "name": "Kalundborg",
   "type": "kommune",
   "dagi": "0326",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.6599,
+  "lon": 11.229
  },
  {
   "dst": "329",
   "name": "Ringsted",
   "type": "kommune",
   "dagi": "0329",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.4691,
+  "lon": 11.8151
  },
  {
   "dst": "330",
   "name": "Slagelse",
   "type": "kommune",
   "dagi": "0330",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.3661,
+  "lon": 11.3452
  },
  {
   "dst": "336",
   "name": "Stevns",
   "type": "kommune",
   "dagi": "0336",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.3252,
+  "lon": 12.3442
  },
  {
   "dst": "340",
   "name": "Sorø",
   "type": "kommune",
   "dagi": "0340",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.5248,
+  "lon": 11.5593
  },
  {
   "dst": "350",
   "name": "Lejre",
   "type": "kommune",
   "dagi": "0350",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.6054,
+  "lon": 11.9168
  },
  {
   "dst": "360",
   "name": "Lolland",
   "type": "kommune",
   "dagi": "0360",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 54.8003,
+  "lon": 11.2989
  },
  {
   "dst": "370",
   "name": "Næstved",
   "type": "kommune",
   "dagi": "0370",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.2953,
+  "lon": 11.6827
  },
  {
   "dst": "376",
   "name": "Guldborgsund",
   "type": "kommune",
   "dagi": "0376",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 54.8237,
+  "lon": 11.9619
  },
  {
   "dst": "390",
   "name": "Vordingborg",
   "type": "kommune",
   "dagi": "0390",
-  "region": "Region Sjælland"
+  "region": "Region Sjælland",
+  "lat": 55.0646,
+  "lon": 11.9738
  },
  {
   "dst": "400",
   "name": "Bornholm",
   "type": "kommune",
   "dagi": "0400",
-  "region": "Region Hovedstaden"
+  "region": "Region Hovedstaden",
+  "lat": 55.1279,
+  "lon": 14.8837
  },
  {
   "dst": "410",
   "name": "Middelfart",
   "type": "kommune",
   "dagi": "0410",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.4575,
+  "lon": 9.9079
  },
  {
   "dst": "411",
   "name": "Christiansø",
   "type": "kommune",
   "dagi": "0411",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 55.3203,
+  "lon": 15.1867
  },
  {
   "dst": "420",
   "name": "Assens",
   "type": "kommune",
   "dagi": "0420",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.3009,
+  "lon": 10.0412
  },
  {
   "dst": "430",
   "name": "Faaborg-Midtfyn",
   "type": "kommune",
   "dagi": "0430",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.2125,
+  "lon": 10.366
  },
  {
   "dst": "440",
   "name": "Kerteminde",
   "type": "kommune",
   "dagi": "0440",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.3911,
+  "lon": 10.5712
  },
  {
   "dst": "450",
   "name": "Nyborg",
   "type": "kommune",
   "dagi": "0450",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.2768,
+  "lon": 10.6782
  },
  {
   "dst": "461",
   "name": "Odense",
   "type": "kommune",
   "dagi": "0461",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.3917,
+  "lon": 10.2985
  },
  {
   "dst": "479",
   "name": "Svendborg",
   "type": "kommune",
   "dagi": "0479",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.0962,
+  "lon": 10.5233
  },
  {
   "dst": "480",
   "name": "Nordfyns",
   "type": "kommune",
   "dagi": "0480",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.506,
+  "lon": 10.1678
  },
  {
   "dst": "482",
   "name": "Langeland",
   "type": "kommune",
   "dagi": "0482",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 54.8199,
+  "lon": 10.7087
  },
  {
   "dst": "492",
   "name": "Ærø",
   "type": "kommune",
   "dagi": "0492",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 54.8559,
+  "lon": 10.3995
  },
  {
   "dst": "510",
   "name": "Haderslev",
   "type": "kommune",
   "dagi": "0510",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.2446,
+  "lon": 9.2976
  },
  {
   "dst": "530",
   "name": "Billund",
   "type": "kommune",
   "dagi": "0530",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.6977,
+  "lon": 9.0065
  },
  {
   "dst": "540",
   "name": "Sønderborg",
   "type": "kommune",
   "dagi": "0540",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 54.9426,
+  "lon": 9.9483
  },
  {
   "dst": "550",
   "name": "Tønder",
   "type": "kommune",
   "dagi": "0550",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.0444,
+  "lon": 8.8568
  },
  {
   "dst": "561",
   "name": "Esbjerg",
   "type": "kommune",
   "dagi": "0561",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.4618,
+  "lon": 8.7209
  },
  {
   "dst": "563",
   "name": "Fanø",
   "type": "kommune",
   "dagi": "0563",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.4061,
+  "lon": 8.421
  },
  {
   "dst": "573",
   "name": "Varde",
   "type": "kommune",
   "dagi": "0573",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.6869,
+  "lon": 8.6062
  },
  {
   "dst": "575",
   "name": "Vejen",
   "type": "kommune",
   "dagi": "0575",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.4929,
+  "lon": 9.0502
  },
  {
   "dst": "580",
   "name": "Aabenraa",
   "type": "kommune",
   "dagi": "0580",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 54.9586,
+  "lon": 9.2771
  },
  {
   "dst": "607",
   "name": "Fredericia",
   "type": "kommune",
   "dagi": "0607",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.5644,
+  "lon": 9.6552
  },
  {
   "dst": "615",
   "name": "Horsens",
   "type": "kommune",
   "dagi": "0615",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 55.9069,
+  "lon": 9.7992
  },
  {
   "dst": "621",
   "name": "Kolding",
   "type": "kommune",
   "dagi": "0621",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.4263,
+  "lon": 9.404
  },
  {
   "dst": "630",
   "name": "Vejle",
   "type": "kommune",
   "dagi": "0630",
-  "region": "Region Syddanmark"
+  "region": "Region Syddanmark",
+  "lat": 55.6996,
+  "lon": 9.364
  },
  {
   "dst": "657",
   "name": "Herning",
   "type": "kommune",
   "dagi": "0657",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.2156,
+  "lon": 8.8942
  },
  {
   "dst": "661",
   "name": "Holstebro",
   "type": "kommune",
   "dagi": "0661",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.43,
+  "lon": 8.8285
  },
  {
   "dst": "665",
   "name": "Lemvig",
   "type": "kommune",
   "dagi": "0665",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.4724,
+  "lon": 8.2887
  },
  {
   "dst": "671",
   "name": "Struer",
   "type": "kommune",
   "dagi": "0671",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.4553,
+  "lon": 8.5761
  },
  {
   "dst": "706",
   "name": "Syddjurs",
   "type": "kommune",
   "dagi": "0706",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.3575,
+  "lon": 10.5113
  },
  {
   "dst": "707",
   "name": "Norddjurs",
   "type": "kommune",
   "dagi": "0707",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.4648,
+  "lon": 10.7585
  },
  {
   "dst": "710",
   "name": "Favrskov",
   "type": "kommune",
   "dagi": "0710",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.2937,
+  "lon": 9.9178
  },
  {
   "dst": "727",
   "name": "Odder",
   "type": "kommune",
   "dagi": "0727",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 55.9412,
+  "lon": 10.146
  },
  {
   "dst": "730",
   "name": "Randers",
   "type": "kommune",
   "dagi": "0730",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.5374,
+  "lon": 10.0898
  },
  {
   "dst": "740",
   "name": "Silkeborg",
   "type": "kommune",
   "dagi": "0740",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.209,
+  "lon": 9.5606
  },
  {
   "dst": "741",
   "name": "Samsø",
   "type": "kommune",
   "dagi": "0741",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 55.8031,
+  "lon": 10.5861
  },
  {
   "dst": "746",
   "name": "Skanderborg",
   "type": "kommune",
   "dagi": "0746",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.0871,
+  "lon": 9.8491
  },
  {
   "dst": "751",
   "name": "Aarhus",
   "type": "kommune",
   "dagi": "0751",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.1551,
+  "lon": 10.1036
  },
  {
   "dst": "756",
   "name": "Ikast-Brande",
   "type": "kommune",
   "dagi": "0756",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.1449,
+  "lon": 9.2311
  },
  {
   "dst": "760",
   "name": "Ringkøbing-Skjern",
   "type": "kommune",
   "dagi": "0760",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.0224,
+  "lon": 8.5407
  },
  {
   "dst": "766",
   "name": "Hedensted",
   "type": "kommune",
   "dagi": "0766",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 55.7378,
+  "lon": 9.8227
  },
  {
   "dst": "773",
   "name": "Morsø",
   "type": "kommune",
   "dagi": "0773",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 56.7531,
+  "lon": 8.7078
  },
  {
   "dst": "779",
   "name": "Skive",
   "type": "kommune",
   "dagi": "0779",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.62,
+  "lon": 8.9133
  },
  {
   "dst": "787",
   "name": "Thisted",
   "type": "kommune",
   "dagi": "0787",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 56.8937,
+  "lon": 8.4729
  },
  {
   "dst": "791",
   "name": "Viborg",
   "type": "kommune",
   "dagi": "0791",
-  "region": "Region Midtjylland"
+  "region": "Region Midtjylland",
+  "lat": 56.4708,
+  "lon": 9.5498
  },
  {
   "dst": "810",
   "name": "Brønderslev",
   "type": "kommune",
   "dagi": "0810",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 57.1799,
+  "lon": 10.2782
  },
  {
   "dst": "813",
   "name": "Frederikshavn",
   "type": "kommune",
   "dagi": "0813",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 57.3232,
+  "lon": 10.4137
  },
  {
   "dst": "820",
   "name": "Vesthimmerlands",
   "type": "kommune",
   "dagi": "0820",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 56.8154,
+  "lon": 9.3837
  },
  {
   "dst": "825",
   "name": "Læsø",
   "type": "kommune",
   "dagi": "0825",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 57.2661,
+  "lon": 11.008
  },
  {
   "dst": "840",
   "name": "Rebild",
   "type": "kommune",
   "dagi": "0840",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 56.869,
+  "lon": 9.7604
  },
  {
   "dst": "846",
   "name": "Mariagerfjord",
   "type": "kommune",
   "dagi": "0846",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 56.7336,
+  "lon": 9.9256
  },
  {
   "dst": "849",
   "name": "Jammerbugt",
   "type": "kommune",
   "dagi": "0849",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 57.1656,
+  "lon": 9.622
  },
  {
   "dst": "851",
   "name": "Aalborg",
   "type": "kommune",
   "dagi": "0851",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 56.9809,
+  "lon": 9.9971
  },
  {
   "dst": "860",
   "name": "Hjørring",
   "type": "kommune",
   "dagi": "0860",
-  "region": "Region Nordjylland"
+  "region": "Region Nordjylland",
+  "lat": 57.4684,
+  "lon": 10.0779
  },
  {
   "dst": "997",

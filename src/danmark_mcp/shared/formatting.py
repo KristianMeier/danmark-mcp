@@ -55,3 +55,6 @@ def source_line(source: str, detail: str = "", license_: str = "CC BY 4.0") -> s
 
 
 STATBANK_SOURCE = "Danmarks Statistik, Statistikbanken"
+DMI_SOURCE = "DMI Open Data"
+# DMI's og Dataforsyningens vilkår kræver link til licensen ved CC BY 4.0.
+CC_BY_LINK = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"

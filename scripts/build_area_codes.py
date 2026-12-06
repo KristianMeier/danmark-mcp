@@ -1,4 +1,7 @@
-"""Byg src/danmark_mcp/data/omraader.json fra Statistikbanken.
+"""Byg src/danmark_mcp/data/omraader.json fra Statistikbanken og DMI.
+
+Navne og koder kommer fra Statistikbanken (variablen OMRÅDE). Kommunernes punkt (lat/lon) kommer
+fra DMI's kommuneværdier, hvor hver kommune har ét repræsentativt punkt.
 
 Kør: uv run python scripts/build_area_codes.py
 Listen er en snapshot, så find_area_code virker uden netværk og i tests.
@@ -48,6 +51,25 @@ def main() -> None:
             region = entry["name"]
         elif entry["type"] == "kommune" and region:
             entry["region"] = region
+    # Punkt pr. kommune fra DMI. Filteret matcher periodens start i UTC (årsværdien for 2024 starter
+    # 2023-12-31T23:00Z), så vinduet går over årsskiftet.
+    url = "https://opendataapi.dmi.dk/v2/climateData/collections/municipalityValue/items"
+    params = {
+        "parameterId": "mean_temp",
+        "timeResolution": "year",
+        "datetime": "2023-12-30T00:00:00Z/2024-01-02T00:00:00Z",
+        "limit": "500",
+    }
+    features = httpx.get(url, params=params, timeout=60).json()["features"]
+    points = {f["properties"]["municipalityId"]: f["geometry"]["coordinates"] for f in features}
+    points.setdefault("0411", [15.1867, 55.3203])  # Christiansø har ingen DMI-kommuneværdi
+    for entry in areas.values():
+        if entry["type"] == "kommune" and entry["dagi"] in points:
+            lon, lat = points[entry["dagi"]]
+            entry["lat"], entry["lon"] = round(lat, 4), round(lon, 4)
+    missing = [e["name"] for e in areas.values() if e["type"] == "kommune" and "lat" not in e]
+    if missing:
+        print("Uden punkt:", missing)
     data = sorted(areas.values(), key=lambda e: (["land", "region", "landsdel", "kommune", "andet"].index(e["type"]), e["dst"]))
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     counts = {t: sum(1 for e in data if e["type"] == t) for t in ("land", "region", "landsdel", "kommune", "andet")}

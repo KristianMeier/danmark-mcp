@@ -3,6 +3,8 @@
 - DST (Statistikbanken) bruger 3 cifre for kommuner (`751`) og regioner (`082`), 2 for landsdele (`09`)
 - DAGI og DMI bruger 4 cifre for kommuner (`0751`) og regioner (`1082`)
 
+Kommuner har også et repræsentativt punkt (lat/lon) fra DMI's kommuneværdier.
+
 Listen ligger som snapshot i `data/omraader.json` (bygget med `scripts/build_area_codes.py`), så
 opslag virker uden netværk.
 """
@@ -40,6 +42,8 @@ class Area:
     type: str
     dagi: str | None = None
     region: str | None = None
+    lat: float | None = None  # repræsentativt punkt (fra DMI's kommuneværdier), til nærmeste station
+    lon: float | None = None
 
     @property
     def label(self) -> str:
