@@ -1,8 +1,18 @@
 [project]
 name = "danmark-mcp"
 version = "0.1.0"
-description = "MCP-server med danske offentlige data: Danmarks Statistik, DMI, adresser og CVR"
+description = "MCP-server med danske offentlige data: Danmarks Statistik (Statistikbanken) og DMI"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp", "model-context-protocol", "danmark", "statistikbanken", "dmi", "open-data"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: Danish",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
 authors = [
     { name = "KristianMeier", email = "85857919+KristianMeier@users.noreply.github.com" }
 ]
@@ -22,6 +32,10 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/KristianMeier/danmark-mcp"
+Issues = "https://github.com/KristianMeier/danmark-mcp/issues"
 
 [project.scripts]
 danmark-mcp = "danmark_mcp.server:main"

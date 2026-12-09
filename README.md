@@ -1,12 +1,34 @@
 # danmark-mcp
 
+<!-- mcp-name: io.github.KristianMeier/danmark-mcp -->
+
 En MCP-server, der giver AI-agenter adgang til danske offentlige data (Danmarks Statistik og DMI) og svarer med kompakte tabeller med enhed og kildeangivelse.
 
-> **Status:** fase 1–4 er færdige. Statistikbanken og DMI virker uden nøgler. Adresseopslag og CVR er valgt fra, fordi begge kræver registrering (se "Hvad gik galt"). Design og kilder: [docs/datakilder.md](docs/datakilder.md) og [docs/vaerktoejsdesign.md](docs/vaerktoejsdesign.md).
+> **Status:** fase 1–6 er færdige, og pakken er klar til PyPI og MCP-registret, men ikke udgivet endnu. Statistikbanken og DMI virker uden nøgler. Adresseopslag og CVR er valgt fra, fordi begge kræver registrering (se "Hvad gik galt"). Design og kilder: [docs/datakilder.md](docs/datakilder.md) og [docs/vaerktoejsdesign.md](docs/vaerktoejsdesign.md).
 
 ## Quickstart
 
 Kræver [uv](https://docs.astral.sh/uv/). Ingen nøgler eller konti er nødvendige.
+
+### Installation med uvx (når pakken er på PyPI)
+
+Claude Desktop (`claude_desktop_config.json`) og andre MCP-klienter:
+
+```json
+{
+  "mcpServers": {
+    "danmark": { "command": "uvx", "args": ["danmark-mcp"] }
+  }
+}
+```
+
+Claude Code:
+
+```powershell
+claude mcp add danmark -- uvx danmark-mcp
+```
+
+### Fra kildekoden
 
 ```powershell
 git clone https://github.com/KristianMeier/danmark-mcp
@@ -146,7 +168,7 @@ Mente du: 751=Aarhus? Brug find_area_code('Aarhuus') for at finde koden.
 | 4 | Resources og prompts | Færdig |
 | 5 | Evaluering og designeksperiment | Færdig |
 | 6 | Hostet remote-server (Dockerfile, ikke deployet) | Færdig |
-| 7 | Udgivelse (PyPI, MCP-registry) | |
+| 7 | Udgivelse (PyPI, MCP-registry) | Pakken bygger og kører med `uvx`; ikke udgivet |
 
 ## Udvikling og tests
 
