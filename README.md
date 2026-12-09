@@ -34,6 +34,10 @@ npx @modelcontextprotocol/inspector uv --directory . run danmark-mcp
 
 Cachen ligger i `%LOCALAPPDATA%\danmark-mcp`; `DANMARK_MCP_CACHE_DIR` flytter den, og `DANMARK_MCP_CACHE=off` slår den fra.
 
+### Hostet (HTTP)
+
+Med `--transport streamable-http` kører serveren stateless og svarer på `POST /mcp`, `GET /health` og `GET /metrics` (Prometheus). Den har rate limiting pr. klient-IP, JSON-logs pr. kald og valgfri Redis-cache (`REDIS_URL`) med levetid pr. kilde. Projektet er ikke deployet nogen steder; [`deploy/README.md`](deploy/README.md) beskriver Docker, docker-compose med Redis og miljøvariablerne. Som custom connector i Claude bruger man `https://<din-vært>/mcp`.
+
 ## Resultater
 
 **Svarstørrelse, målt 9. dec. 2026.** Rå API-svar sammenlignet med værktøjets svar for de samme data, i tegn. Det rå svar er det, en agent ville få ved at kalde API'et direkte.
@@ -141,7 +145,7 @@ Mente du: 751=Aarhus? Brug find_area_code('Aarhuus') for at finde koden.
 | 3 | DMI (adresser og CVR valgt fra) | Færdig |
 | 4 | Resources og prompts | Færdig |
 | 5 | Evaluering og designeksperiment | Færdig |
-| 6 | Hostet remote-server | |
+| 6 | Hostet remote-server (Dockerfile, ikke deployet) | Færdig |
 | 7 | Udgivelse (PyPI, MCP-registry) | |
 
 ## Udvikling og tests

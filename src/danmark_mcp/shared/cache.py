@@ -1,6 +1,6 @@
 """Cache med TTL pr. kald.
 
-Lokalt bruges en disk-cache (diskcache). Den hostede version (fase 6) får en Redis-implementering
+Lokalt bruges en disk-cache (diskcache). Den hostede version kan bruge Redis (`shared/redis_cache.py`)
 med samme interface. Tests bruger `MemoryCache`.
 
 Styres med miljøvariabler:
@@ -25,9 +25,15 @@ class Cache(Protocol):
 
 
 def make_key(*parts: Any) -> str:
-    """Stabil nøgle ud fra vilkårlige JSON-serialiserbare dele."""
+    """Stabil nøgle ud fra vilkårlige JSON-serialiserbare dele. Første del (kilden) står i klartekst,
+    så metrics kan tælle cache-hits pr. kilde: 'dmi:3f2a…'."""
     raw = json.dumps(parts, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    return f"{parts[0]}:{digest}" if parts and isinstance(parts[0], str) else digest
+
+
+def source_of_key(key: str) -> str:
+    return key.split(":", 1)[0] if ":" in key else "ukendt"
 
 
 class NullCache:

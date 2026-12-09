@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import argparse
 import logging
+from collections.abc import Sequence
+from typing import Any
 
+from mcp.server.context import ServerMiddleware
 from mcp.server.mcpserver import MCPServer
 
-from danmark_mcp import prompts, resources
-from danmark_mcp.shared.cache import default_cache
+from danmark_mcp import __version__, prompts, resources
+from danmark_mcp.shared.cache import Cache, default_cache
 from danmark_mcp.shared.config import load_dotenv
 from danmark_mcp.sources.dmi.client import DmiClient
 from danmark_mcp.sources.dmi.tools import DmiService
@@ -31,11 +34,18 @@ INSTRUCTIONS = (
 )
 
 
-def create_server(statbank: StatbankService | None = None, dmi: DmiService | None = None) -> MCPServer:
-    """Byg serveren. Tests og eval kan give egne services med (f.eks. med optagede svar)."""
-    server = MCPServer(name="danmark-mcp", instructions=INSTRUCTIONS)
+def create_server(
+    statbank: StatbankService | None = None,
+    dmi: DmiService | None = None,
+    *,
+    cache: Cache | None = None,
+    middleware: Sequence[ServerMiddleware[Any]] | None = None,
+) -> MCPServer:
+    """Byg serveren. Tests og eval kan give egne services med (f.eks. med optagede svar); den hostede
+    version giver sin egen cache (Redis) og middleware (logs og metrics) med."""
+    server = MCPServer(name="danmark-mcp", instructions=INSTRUCTIONS, version=__version__, middleware=middleware)
     if statbank is None or dmi is None:
-        cache = default_cache()
+        cache = cache if cache is not None else default_cache()
         statbank = statbank or StatbankService(StatbankClient(cache=cache))
         dmi = dmi or DmiService(DmiClient(cache=cache))
     register_statbank(server, statbank)
@@ -54,11 +64,12 @@ def main() -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
     load_dotenv()
 
-    server = create_server()
     if args.transport == "stdio":
-        server.run("stdio")
+        create_server().run("stdio")
     else:
-        server.run("streamable-http", host=args.host, port=args.port, stateless_http=True)
+        from danmark_mcp.hosting import run_http
+
+        run_http(args.host, args.port)
 
 
 if __name__ == "__main__":
