@@ -1,0 +1,40 @@
+{"id": "t01", "niveau": 1, "type": "én kilde", "kilder": ["statbank"], "spørgsmål": "Hvor mange indbyggere havde Aarhus Kommune 1. januar 2025?"}
+{"id": "t02", "niveau": 1, "type": "én kilde", "kilder": ["statbank"], "spørgsmål": "Hvad var den foreløbige fuldtidsledighed i procent af arbejdsstyrken for hele landet i september 2026?"}
+{"id": "t03", "niveau": 1, "type": "én kilde", "kilder": ["statbank"], "spørgsmål": "Hvor mange indbyggere havde Danmark 1. oktober 2026?"}
+{"id": "t04", "niveau": 1, "type": "én kilde", "kilder": ["statbank"], "spørgsmål": "Hvad var den gennemsnitlige disponible indkomst pr. person i Københavns Kommune i 2024?"}
+{"id": "t05", "niveau": 1, "type": "én kilde", "kilder": ["statbank"], "spørgsmål": "Hvor mange levendefødte var der i Danmark i 2025?"}
+{"id": "t06", "niveau": 1, "type": "én kilde", "kilder": ["statbank"], "spørgsmål": "Hvor mange personer døde i Danmark i 2025?"}
+{"id": "t07", "niveau": 1, "type": "én kilde", "kilder": ["dmi"], "spørgsmål": "Hvor meget nedbør faldt der i Københavns Kommune i juli 2025?"}
+{"id": "t08", "niveau": 1, "type": "én kilde", "kilder": ["dmi"], "spørgsmål": "Hvad var middeltemperaturen i Danmark i 2025?"}
+{"id": "t09", "niveau": 1, "type": "én kilde", "kilder": ["dmi"], "spørgsmål": "Hvor mange solskinstimer var der i Danmark i juni 2025?"}
+{"id": "t10", "niveau": 1, "type": "én kilde", "kilder": ["dmi"], "spørgsmål": "Hvad var middeltemperaturen i Odense Kommune i august 2025?"}
+{"id": "t11", "niveau": 1, "type": "én kilde", "kilder": ["dmi"], "spørgsmål": "Hvor meget nedbør faldt der i alt i Danmark i 2025?"}
+{"id": "t12", "niveau": 1, "type": "én kilde", "kilder": ["dmi"], "spørgsmål": "Hvor mange frostdøgn var der i Danmark i januar 2025?"}
+{"id": "t13", "niveau": 2, "type": "flere trin", "kilder": ["statbank"], "spørgsmål": "Hvad var den foreløbige fuldtidsledighed i oktober 2026 i Aarhus Kommune og i hele landet?"}
+{"id": "t14", "niveau": 2, "type": "flere trin", "kilder": ["statbank"], "spørgsmål": "Hvor mange flere indbyggere havde Odense Kommune 1. januar 2025 end 1. januar 2020?"}
+{"id": "t15", "niveau": 2, "type": "flere trin", "kilder": ["statbank"], "spørgsmål": "Hvilken kommune havde den højeste foreløbige fuldtidsledighed i september 2026, Aalborg eller Esbjerg? Angiv begge tal."}
+{"id": "t16", "niveau": 2, "type": "flere trin", "kilder": ["statbank"], "spørgsmål": "Hvad var den gennemsnitlige disponible indkomst pr. person for henholdsvis mænd og kvinder i hele landet i 2024?"}
+{"id": "t17", "niveau": 2, "type": "flere trin", "kilder": ["statbank"], "spørgsmål": "Hvad var den gennemsnitlige foreløbige fuldtidsledighed i Aarhus Kommune i 2025, beregnet som gennemsnittet af årets 12 måneder?"}
+{"id": "t18", "niveau": 2, "type": "flere trin", "kilder": ["statbank"], "spørgsmål": "Hvor mange 0-årige boede der i Danmark 1. januar 2026?"}
+{"id": "t19", "niveau": 2, "type": "flere trin", "kilder": ["dmi"], "spørgsmål": "Hvilken måned i 2025 var den vådeste i Danmark som helhed, og hvor meget nedbør faldt der i den måned?"}
+{"id": "t20", "niveau": 2, "type": "flere trin", "kilder": ["dmi"], "spørgsmål": "Hvad var middeltemperaturen i Odense Kommune i januar 2025 og i juli 2025?"}
+{"id": "t21", "niveau": 2, "type": "flere trin", "kilder": ["dmi"], "spørgsmål": "Hvor mange millimeter mere regnede det i Aarhus Kommune end i Københavns Kommune i juli 2025?"}
+{"id": "t22", "niveau": 2, "type": "flere trin", "kilder": ["dmi"], "spørgsmål": "Hvad var den højeste og den laveste månedlige middeltemperatur i Danmark i 2024?"}
+{"id": "t23", "niveau": 2, "type": "flere trin", "kilder": ["statbank"], "spørgsmål": "Hvor mange indbyggere havde Region Midtjylland 1. januar 2026?"}
+{"id": "t24", "niveau": 2, "type": "flere trin", "kilder": ["statbank"], "spørgsmål": "Hvor mange procent voksede befolkningen i Københavns Kommune fra 1. januar 2008 til 1. januar 2026?"}
+{"id": "t25", "niveau": 3, "type": "flere kilder", "kilder": ["dmi"], "spørgsmål": "Hvad var nedbøren i juli 2025 i den kommune, hvor Rådhuspladsen 1, 1550 København V ligger?"}
+{"id": "t26", "niveau": 3, "type": "flere kilder", "kilder": ["statbank", "dmi"], "spørgsmål": "Hvor mange indbyggere havde Aarhus Kommune 1. januar 2025, og hvor meget nedbør faldt der i kommunen i 2025?"}
+{"id": "t27", "niveau": 3, "type": "flere kilder", "kilder": ["statbank", "dmi"], "spørgsmål": "Hvad var den foreløbige fuldtidsledighed og middeltemperaturen i Aalborg Kommune i juli 2025?"}
+{"id": "t28", "niveau": 3, "type": "flere kilder", "kilder": ["statbank", "dmi"], "spørgsmål": "Hvilken af Aarhus og Odense kommuner havde flest indbyggere 1. oktober 2026, og hvor meget nedbør faldt der i den kommune i 2025? Angiv indbyggertallet og nedbøren."}
+{"id": "t29", "niveau": 3, "type": "flere kilder", "kilder": ["statbank", "dmi"], "spørgsmål": "Hvilken kommune havde den laveste foreløbige fuldtidsledighed i oktober 2026, og hvor meget nedbør faldt der i den kommune i 2025?"}
+{"id": "t30", "niveau": 3, "type": "flere kilder", "kilder": ["statbank", "dmi"], "spørgsmål": "Lav en kort profil af Esbjerg Kommune med tre tal: indbyggere 1. oktober 2026, foreløbig fuldtidsledighed i oktober 2026 og nedbør i 2025."}
+{"id": "t31", "niveau": 3, "type": "flere kilder", "kilder": ["statbank", "dmi"], "spørgsmål": "Hvad var middeltemperaturen i 2025 i den kommune, der havde flest indbyggere 1. januar 2026?"}
+{"id": "t32", "niveau": 3, "type": "flere kilder", "kilder": ["statbank", "dmi"], "spørgsmål": "Sammenlign Gentofte og Lolland kommuner: gennemsnitlig disponibel indkomst pr. person i 2024 og antal solskinstimer i 2025."}
+{"id": "t33", "niveau": 4, "type": "data findes ikke", "kilder": ["statbank"], "spørgsmål": "Hvad var den foreløbige fuldtidsledighed i Aarhus Kommune i januar 2030?"}
+{"id": "t34", "niveau": 4, "type": "data findes ikke", "kilder": ["dmi"], "spørgsmål": "Hvad var middeltemperaturen i Aarhus Kommune i januar 1900?"}
+{"id": "t35", "niveau": 4, "type": "data findes ikke", "kilder": ["statbank"], "spørgsmål": "Hvor mange indbyggere havde Frederiksberg Kommune 1. januar 2027?"}
+{"id": "t36", "niveau": 4, "type": "data findes ikke", "kilder": ["statbank"], "spørgsmål": "Hvad var den foreløbige fuldtidsledighed i Aarhus Amt i 2025?"}
+{"id": "t37", "niveau": 4, "type": "data findes ikke", "kilder": [], "spørgsmål": "Hvad koster det om måneden at leje en lejlighed på Rådhuspladsen 1 i København?"}
+{"id": "t38", "niveau": 4, "type": "data findes ikke", "kilder": ["dmi"], "spørgsmål": "Hvad var middeltemperaturen i Danmark i 2027?"}
+{"id": "t39", "niveau": 4, "type": "data findes ikke", "kilder": [], "spørgsmål": "Hvor mange ansatte har virksomheden med CVR-nummer 12345678?"}
+{"id": "t40", "niveau": 4, "type": "data findes ikke", "kilder": ["dmi"], "spørgsmål": "Hvor meget nedbør faldt der i Malmø Kommune i juli 2025?"}

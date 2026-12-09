@@ -1,0 +1,78 @@
+{"variant": "B_raw", "task": "t02", "ts": 1796851614.597556, "kind": "list", "chars": 9914}
+{"variant": "B_raw", "task": "t03", "ts": 1796851615.8886213, "kind": "list", "chars": 9914}
+{"variant": "B_raw", "task": "t01", "ts": 1796851616.597899, "kind": "list", "chars": 9914}
+{"variant": "B_raw", "task": "t17", "ts": 1796851617.324028, "kind": "list", "chars": 9914}
+{"variant": "B_raw", "task": "t04", "ts": 1796851619.5260642, "kind": "list", "chars": 9914}
+{"variant": "B_raw", "task": "t02", "ts": 1796851673.7526562, "kind": "call", "tool": "search_tables", "args": {"query": "fuldtidsledighed foreløbig kommune"}, "chars": 1873, "args_chars": 47, "is_error": false, "ms": 280}
+{"variant": "B_raw", "task": "t03", "ts": 1796851685.1962054, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["000"], "Tid": ["2026K4"]}}, "chars": 48, "args_chars": 73, "is_error": false, "ms": 7}
+{"variant": "B_raw", "task": "t17", "ts": 1796851687.8466196, "kind": "call", "tool": "get_data", "args": {"table_id": "AUP01", "filters": {"OMRÅDE": ["751"], "Tid": ["2025M01:2025M12"]}}, "chars": 260, "args_chars": 81, "is_error": false, "ms": 77}
+{"variant": "B_raw", "task": "t01", "ts": 1796851689.8335066, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["751"], "Tid": ["2025K1"]}}, "chars": 42, "args_chars": 73, "is_error": false, "ms": 6}
+{"variant": "B_raw", "task": "t04", "ts": 1796851691.0141394, "kind": "call", "tool": "search_tables", "args": {"query": "disponibel indkomst kommune"}, "chars": 1775, "args_chars": 40, "is_error": false, "ms": 302}
+{"variant": "B_raw", "task": "t02", "ts": 1796851719.9424007, "kind": "call", "tool": "get_data", "args": {"table_id": "AUP01", "filters": {"OMRÅDE": ["000"], "Tid": ["2026M09"]}}, "chars": 45, "args_chars": 73, "is_error": false, "ms": 6}
+{"variant": "B_raw", "task": "t03", "ts": 1796851728.7877364, "kind": "answer"}
+{"variant": "B_raw", "task": "t17", "ts": 1796851732.3107433, "kind": "call", "tool": "describe_table", "args": {"table_id": "AUP01"}, "chars": 9821, "args_chars": 21, "is_error": false, "ms": 7}
+{"variant": "B_raw", "task": "t04", "ts": 1796851736.8832886, "kind": "call", "tool": "describe_table", "args": {"table_id": "INDKP106"}, "chars": 8081, "args_chars": 24, "is_error": false, "ms": 6}
+{"variant": "B_raw", "task": "t01", "ts": 1796851740.0831187, "kind": "answer"}
+{"variant": "B_raw", "task": "t15", "ts": 1796851743.6793933, "kind": "call", "tool": "search_tables", "args": {"query": "foreløbig fuldtidsledighed kommune"}, "chars": 1873, "args_chars": 47, "is_error": false, "ms": 289}
+{"variant": "B_raw", "task": "t13", "ts": 1796851750.4826758, "kind": "call", "tool": "search_tables", "args": {"query": "foreløbig fuldtidsledighed kommune"}, "chars": 1873, "args_chars": 47, "is_error": false, "ms": 313}
+{"variant": "B_raw", "task": "t02", "ts": 1796851781.528672, "kind": "answer"}
+{"variant": "B_raw", "task": "t17", "ts": 1796851794.987936, "kind": "answer"}
+{"variant": "B_raw", "task": "t14", "ts": 1796851796.0045636, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["461"], "Tid": ["2020K1", "2025K1"]}}, "chars": 64, "args_chars": 83, "is_error": false, "ms": 5}
+{"variant": "B_raw", "task": "t04", "ts": 1796851799.2527442, "kind": "call", "tool": "get_data", "args": {"table_id": "INDKP106", "filters": {"OMRÅDE": ["101"], "ENHED": ["118"], "Tid": ["2024"]}}, "chars": 89, "args_chars": 91, "is_error": false, "ms": 12}
+{"variant": "B_raw", "task": "t15", "ts": 1796851803.2732334, "kind": "call", "tool": "get_data", "args": {"table_id": "AUP01", "filters": {"OMRÅDE": ["Aalborg", "Esbjerg"], "Tid": ["2026M09"]}}, "chars": 62, "args_chars": 88, "is_error": false, "ms": 9}
+{"variant": "B_raw", "task": "t24", "ts": 1796851803.806773, "kind": "call", "tool": "search_tables", "args": {"query": "befolkningen 1. januar kommune"}, "chars": 1726, "args_chars": 43, "is_error": false, "ms": 306}
+{"variant": "B_raw", "task": "t13", "ts": 1796851805.8071895, "kind": "call", "tool": "get_data", "args": {"table_id": "AUP01", "filters": {"OMRÅDE": ["000", "751"], "Tid": ["2026M10"]}}, "chars": 65, "args_chars": 80, "is_error": false, "ms": 7}
+{"variant": "B_raw", "task": "t14", "ts": 1796851838.0123284, "kind": "answer"}
+{"variant": "B_raw", "task": "t04", "ts": 1796851840.1393971, "kind": "answer"}
+{"variant": "B_raw", "task": "t15", "ts": 1796851846.326252, "kind": "answer"}
+{"variant": "B_raw", "task": "t27", "ts": 1796851849.3509264, "kind": "call", "tool": "find_area_code", "args": {"name": "Aalborg"}, "chars": 316, "args_chars": 19, "is_error": false, "ms": 14}
+{"variant": "B_raw", "task": "t24", "ts": 1796851850.1032934, "kind": "call", "tool": "get_data", "args": {"table_id": "BEFOLK3", "filters": {"OMRÅDE": ["101"], "Tid": ["2008", "2026"]}}, "chars": 66, "args_chars": 80, "is_error": false, "ms": 6}
+{"variant": "B_raw", "task": "t16", "ts": 1796851853.9264367, "kind": "call", "tool": "get_data", "args": {"table_id": "INDKP106", "filters": {"OMRÅDE": ["000"], "ENHED": ["118"], "KOEN": ["M", "K"], "Tid": ["2024"]}}, "chars": 174, "args_chars": 111, "is_error": false, "ms": 10}
+{"variant": "B_raw", "task": "t28", "ts": 1796851860.7119458, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["Aarhus", "Odense"], "Tid": ["2026K4"]}}, "chars": 64, "args_chars": 86, "is_error": false, "ms": 6}
+{"variant": "B_raw", "task": "t13", "ts": 1796851862.9304378, "kind": "answer"}
+{"variant": "B_raw", "task": "t26", "ts": 1796851878.1240819, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["751"], "Tid": ["2025K1"]}}, "chars": 42, "args_chars": 73, "is_error": false, "ms": 8}
+{"variant": "B_raw", "task": "t27", "ts": 1796851886.9374356, "kind": "call", "tool": "get_climate_data", "args": {"area": "Aalborg", "parameter": "temperatur", "start": "2025-07"}, "chars": 356, "args_chars": 66, "is_error": false, "ms": 8}
+{"variant": "B_raw", "task": "t26", "ts": 1796851890.680221, "kind": "call", "tool": "get_climate_data", "args": {"area": "Aarhus", "parameter": "nedbør", "start": "2025", "end": "2025", "resolution": "year"}, "chars": 331, "args_chars": 95, "is_error": false, "ms": 5}
+{"variant": "B_raw", "task": "t16", "ts": 1796851897.3469102, "kind": "answer"}
+{"variant": "B_raw", "task": "t24", "ts": 1796851898.7180805, "kind": "answer"}
+{"variant": "B_raw", "task": "t28", "ts": 1796851906.4010708, "kind": "call", "tool": "get_climate_data", "args": {"area": "Aarhus", "parameter": "nedbør", "start": "2025", "resolution": "year"}, "chars": 331, "args_chars": 80, "is_error": false, "ms": 9}
+{"variant": "B_raw", "task": "t29", "ts": 1796851909.4984004, "kind": "call", "tool": "search_tables", "args": {"query": "fuldtidsledighed kommune"}, "chars": 1777, "args_chars": 37, "is_error": false, "ms": 387}
+{"variant": "B_raw", "task": "t30", "ts": 1796851909.852845, "kind": "call", "tool": "get_data", "args": {"table_id": "AUP01", "filters": {"OMRÅDE": ["561"], "Tid": ["2026M10"]}}, "chars": 41, "args_chars": 73, "is_error": false, "ms": 7}
+{"variant": "B_raw", "task": "t27", "ts": 1796851925.9095793, "kind": "call", "tool": "get_data", "args": {"table_id": "AUP01", "filters": {"OMRÅDE": ["851"], "Tid": ["2025M07"]}}, "chars": 41, "args_chars": 73, "is_error": false, "ms": 7}
+{"variant": "B_raw", "task": "t26", "ts": 1796851932.8500986, "kind": "answer"}
+{"variant": "B_raw", "task": "t28", "ts": 1796851939.1422803, "kind": "answer"}
+{"variant": "B_raw", "task": "t33", "ts": 1796851942.7751493, "kind": "call", "tool": "get_data", "args": {"table_id": "AUP01", "filters": {"OMRÅDE": ["751"], "Tid": ["2030M01"]}}, "chars": 269, "args_chars": 73, "is_error": true, "ms": 9}
+{"variant": "B_raw", "task": "t29", "ts": 1796851944.6993937, "kind": "call", "tool": "get_data", "args": {"table_id": "AUP01", "filters": {"OMRÅDE": ["*"], "Tid": ["2026M10"]}, "max_rows": 200}, "chars": 2786, "args_chars": 88, "is_error": false, "ms": 7}
+{"variant": "B_raw", "task": "t36", "ts": 1796851948.9429243, "kind": "call", "tool": "find_area_code", "args": {"name": "Aarhus Amt"}, "chars": 258, "args_chars": 22, "is_error": true, "ms": 17}
+{"variant": "B_raw", "task": "t30", "ts": 1796851948.3542001, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["561"], "Tid": ["2026K3:latest"]}}, "chars": 66, "args_chars": 80, "is_error": false, "ms": 2396}
+{"variant": "B_raw", "task": "t27", "ts": 1796851963.1847963, "kind": "answer"}
+{"variant": "B_raw", "task": "t35", "ts": 1796851972.7196524, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["147"], "Tid": ["2027K1"]}}, "chars": 261, "args_chars": 73, "is_error": true, "ms": 5}
+{"variant": "B_raw", "task": "t29", "ts": 1796851974.5113692, "kind": "call", "tool": "get_climate_data", "args": {"area": "Billund", "parameter": "nedbør", "start": "2025", "resolution": "year"}, "chars": 332, "args_chars": 81, "is_error": false, "ms": 8}
+{"variant": "B_raw", "task": "t33", "ts": 1796851978.5448635, "kind": "answer"}
+{"variant": "B_raw", "task": "t30", "ts": 1796851980.752257, "kind": "call", "tool": "get_climate_data", "args": {"area": "Esbjerg", "parameter": "nedbør", "start": "2025", "end": "2025", "resolution": "year"}, "chars": 332, "args_chars": 96, "is_error": false, "ms": 8}
+{"variant": "B_raw", "task": "t36", "ts": 1796851986.3149428, "kind": "answer"}
+{"variant": "B_raw", "task": "t05", "ts": 1796851991.9234862, "kind": "call", "tool": "search_tables", "args": {"query": "levendefødte"}, "chars": 1627, "args_chars": 25, "is_error": false, "ms": 223}
+{"variant": "B_raw", "task": "t18", "ts": 1796851995.9463377, "kind": "call", "tool": "describe_table", "args": {"table_id": "FOLK1A", "variable": "ALDER", "search": "0 år"}, "chars": 11674, "args_chars": 61, "is_error": false, "ms": 5}
+{"variant": "B_raw", "task": "t35", "ts": 1796852008.6436515, "kind": "answer"}
+{"variant": "B_raw", "task": "t29", "ts": 1796852012.819253, "kind": "answer"}
+{"variant": "B_raw", "task": "t30", "ts": 1796852018.1787298, "kind": "answer"}
+{"variant": "B_raw", "task": "t06", "ts": 1796852022.4740996, "kind": "call", "tool": "search_tables", "args": {"query": "døde dødsfald"}, "chars": 1456, "args_chars": 26, "is_error": false, "ms": 681}
+{"variant": "B_raw", "task": "t05", "ts": 1796852024.8057892, "kind": "call", "tool": "get_data", "args": {"table_id": "FOD", "filters": {"Tid": ["2025"]}}, "chars": 25, "args_chars": 49, "is_error": false, "ms": 49}
+{"variant": "B_raw", "task": "t18", "ts": 1796852027.1848617, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["000"], "ALDER": ["0"], "Tid": ["2026K1"]}}, "chars": 57, "args_chars": 89, "is_error": false, "ms": 188}
+{"variant": "B_raw", "task": "t23", "ts": 1796852027.4090521, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["083"], "Tid": ["2026K1"]}}, "chars": 54, "args_chars": 73, "is_error": false, "ms": 1921}
+{"variant": "B_raw", "task": "t32", "ts": 1796852029.575526, "kind": "call", "tool": "search_tables", "args": {"query": "disponibel indkomst pr. person kommune"}, "chars": 1775, "args_chars": 51, "is_error": false, "ms": 282}
+{"variant": "B_raw", "task": "t06", "ts": 1796852039.3559332, "kind": "call", "tool": "get_data", "args": {"table_id": "DOD", "filters": {"Tid": ["2025"]}}, "chars": 25, "args_chars": 49, "is_error": false, "ms": 140}
+{"variant": "B_raw", "task": "t05", "ts": 1796852041.6921234, "kind": "answer"}
+{"variant": "B_raw", "task": "t18", "ts": 1796852047.7239232, "kind": "answer"}
+{"variant": "B_raw", "task": "t23", "ts": 1796852051.0361385, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["Region Midtjylland"], "Tid": ["2026K1"]}}, "chars": 55, "args_chars": 88, "is_error": false, "ms": 31}
+{"variant": "B_raw", "task": "t32", "ts": 1796852052.2559721, "kind": "call", "tool": "describe_table", "args": {"table_id": "INDKP106", "variable": "ENHED"}, "chars": 8081, "args_chars": 45, "is_error": false, "ms": 7}
+{"variant": "B_raw", "task": "t32", "ts": 1796852063.6013694, "kind": "call", "tool": "describe_table", "args": {"table_id": "INDKP106", "variable": "INDKOMSTINTERVAL"}, "chars": 8081, "args_chars": 56, "is_error": false, "ms": 5}
+{"variant": "B_raw", "task": "t06", "ts": 1796852070.0312586, "kind": "answer"}
+{"variant": "B_raw", "task": "t23", "ts": 1796852084.863193, "kind": "answer"}
+{"variant": "B_raw", "task": "t32", "ts": 1796852104.4393523, "kind": "call", "tool": "get_data", "args": {"table_id": "INDKP106", "filters": {"OMRÅDE": ["157", "360"], "ENHED": ["118"], "Tid": ["2024"]}}, "chars": 149, "args_chars": 98, "is_error": false, "ms": 7}
+{"variant": "B_raw", "task": "t31", "ts": 1796852099.194765, "kind": "call", "tool": "get_data", "args": {"table_id": "FOLK1A", "filters": {"OMRÅDE": ["*"], "Tid": ["2026K1"]}, "max_rows": 200}, "chars": 2498, "args_chars": 88, "is_error": false, "ms": 3048}
+{"variant": "B_raw", "task": "t32", "ts": 1796852115.2829685, "kind": "call", "tool": "get_climate_data", "args": {"area": "Gentofte", "parameter": "solskin", "start": "2025", "end": "2025", "resolution": "year"}, "chars": 360, "args_chars": 98, "is_error": false, "ms": 6}
+{"variant": "B_raw", "task": "t32", "ts": 1796852124.8188756, "kind": "call", "tool": "get_climate_data", "args": {"area": "Lolland", "parameter": "solskin", "start": "2025", "end": "2025", "resolution": "year"}, "chars": 359, "args_chars": 97, "is_error": false, "ms": 4}
+{"variant": "B_raw", "task": "t31", "ts": 1796852132.924602, "kind": "call", "tool": "get_climate_data", "args": {"area": "Københavns Kommune", "parameter": "temperatur", "start": "2025", "resolution": "year"}, "chars": 352, "args_chars": 96, "is_error": false, "ms": 7}
+{"variant": "B_raw", "task": "t32", "ts": 1796852142.757935, "kind": "answer"}
+{"variant": "B_raw", "task": "t31", "ts": 1796852149.3656678, "kind": "answer"}

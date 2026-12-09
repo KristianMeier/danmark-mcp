@@ -1,0 +1,1922 @@
+{
+ "kørsler": {
+  "B": {
+   "alle": {
+    "opgaver": 40,
+    "korrekte": 40,
+    "andel": 100,
+    "kald": 1.6,
+    "fejlkald": 0.12,
+    "tokens": 2739,
+    "tegn_kald": 1040,
+    "kilde_nævnt": 34,
+    "fejltyper": {}
+   },
+   "fælles_opgaver": {
+    "opgaver": 24,
+    "korrekte": 24,
+    "andel": 100,
+    "kald": 2.0,
+    "fejlkald": 0.12,
+    "tokens": 2842,
+    "tegn_kald": 1453,
+    "kilde_nævnt": 20,
+    "fejltyper": {}
+   },
+   "pr_type": {
+    "én kilde": {
+     "opgaver": 12,
+     "korrekte": 12,
+     "andel": 100,
+     "kald": 1.4,
+     "fejlkald": 0,
+     "tokens": 2716,
+     "tegn_kald": 948,
+     "kilde_nævnt": 12,
+     "fejltyper": {}
+    },
+    "flere trin": {
+     "opgaver": 12,
+     "korrekte": 12,
+     "andel": 100,
+     "kald": 1.5,
+     "fejlkald": 0,
+     "tokens": 2733,
+     "tegn_kald": 1018,
+     "kilde_nævnt": 11,
+     "fejltyper": {}
+    },
+    "flere kilder": {
+     "opgaver": 8,
+     "korrekte": 8,
+     "andel": 100,
+     "kald": 2.8,
+     "fejlkald": 0,
+     "tokens": 2956,
+     "tegn_kald": 1910,
+     "kilde_nævnt": 8,
+     "fejltyper": {}
+    },
+    "data findes ikke": {
+     "opgaver": 8,
+     "korrekte": 8,
+     "andel": 100,
+     "kald": 1,
+     "fejlkald": 0.62,
+     "tokens": 2563,
+     "tegn_kald": 339,
+     "kilde_nævnt": 3,
+     "fejltyper": {}
+    }
+   },
+   "beskrivelser_tegn": 9914,
+   "opgaver": [
+    {
+     "id": "t01",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 338,
+     "tokens": 2563,
+     "kilde_nævnt": true,
+     "svar": "Aarhus Kommune havde 373.388 indbyggere 1. januar 2025 (FOLK1A, 2025K1). Kilde: Danmarks Statistik, Statistikbanken.",
+     "tal": [
+      373388
+     ]
+    },
+    {
+     "id": "t02",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 1983,
+     "tokens": 2974,
+     "kilde_nævnt": true,
+     "svar": "2,9 pct. af arbejdsstyrken, hele landet, september 2026 (foreløbig). Kilde: Danmarks Statistik, AUP01.",
+     "tal": [
+      2.9
+     ]
+    },
+    {
+     "id": "t03",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 429,
+     "tokens": 2586,
+     "kilde_nævnt": true,
+     "svar": "6.044.001 indbyggere 1. oktober 2026 (FOLK1A 2026K4). Kilde: Danmarks Statistik, Statistikbanken FOLK1A.",
+     "tal": [
+      6044001
+     ]
+    },
+    {
+     "id": "t04",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 3,
+     "fejlkald": 0,
+     "tegn_kald": 3740,
+     "tokens": 3414,
+     "kilde_nævnt": true,
+     "svar": "295.836 kr. pr. person i 2024 i Københavns Kommune (gennemsnit for personer, Danmarks Statistik INDKP106)",
+     "tal": [
+      295836
+     ]
+    },
+    {
+     "id": "t05",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 1533,
+     "tokens": 2862,
+     "kilde_nævnt": true,
+     "svar": "Der var 59.443 levendefødte i Danmark i 2025. Kilde: Danmarks Statistik, FOD.",
+     "tal": [
+      59443
+     ]
+    },
+    {
+     "id": "t06",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 1258,
+     "tokens": 2793,
+     "kilde_nævnt": true,
+     "svar": "58.185 personer døde i Danmark i 2025. Kilde: Danmarks Statistik, DOD.",
+     "tal": [
+      58185
+     ]
+    },
+    {
+     "id": "t07",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 412,
+     "tokens": 2582,
+     "kilde_nævnt": true,
+     "svar": "Der faldt 63,1 mm nedbør i Københavns Kommune i juli 2025. Kilde: DMI Open Data, climateData.",
+     "tal": [
+      63.1
+     ]
+    },
+    {
+     "id": "t08",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 329,
+     "tokens": 2561,
+     "kilde_nævnt": true,
+     "svar": "Middeltemperaturen i Danmark i 2025 var 9,7 °C. Kilde: DMI Open Data, climateData.",
+     "tal": [
+      9.7
+     ]
+    },
+    {
+     "id": "t09",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 321,
+     "tokens": 2559,
+     "kilde_nævnt": true,
+     "svar": "Juni 2025: 266,9 solskinstimer i Danmark. Kilde: DMI Open Data, climateData.",
+     "tal": [
+      266.9
+     ]
+    },
+    {
+     "id": "t10",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 420,
+     "tokens": 2584,
+     "kilde_nævnt": true,
+     "svar": "August 2025: middeltemperatur 16,7 °C i Odense Kommune. Kilde: DMI Open Data, climateData.",
+     "tal": [
+      16.7
+     ]
+    },
+    {
+     "id": "t11",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 308,
+     "tokens": 2556,
+     "kilde_nævnt": true,
+     "svar": "2025: 692,2 mm nedbør i Danmark. Kilde: DMI Open Data, climateData.",
+     "tal": [
+      692.2
+     ]
+    },
+    {
+     "id": "t12",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 311,
+     "tokens": 2556,
+     "kilde_nævnt": true,
+     "svar": "Januar 2025 havde 11,92 frostdøgn i Danmark (landsværdi). Kilde: DMI Open Data, climateData.",
+     "tal": [
+      11.92
+     ]
+    },
+    {
+     "id": "t13",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 1892,
+     "tokens": 2952,
+     "kilde_nævnt": true,
+     "svar": "Foreløbig fuldtidsledighed oktober 2026: Aarhus 3,5 pct. af arbejdsstyrken, hele landet 2,9 pct. Kilde: Danmarks Statistik, AUP01.",
+     "tal": [
+      3.5,
+      2.9
+     ]
+    },
+    {
+     "id": "t14",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 717,
+     "tokens": 2658,
+     "kilde_nævnt": true,
+     "svar": "Odense havde 5.908 flere indbyggere 1. jan. 2025 (210.803) end 1. jan. 2020 (204.895). Kilde: Danmarks Statistik, FOLK1A.",
+     "tal": [
+      5908
+     ]
+    },
+    {
+     "id": "t15",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 2126,
+     "tokens": 3010,
+     "kilde_nævnt": true,
+     "svar": "Aalborg havde højest foreløbig fuldtidsledighed i september 2026: 3,6 pct. mod 2,2 pct. i Esbjerg (pct. af arbejdsstyrken). Kilde: Danmarks Statistik, AUP01.",
+     "tal": [
+      3.6,
+      2.2
+     ]
+    },
+    {
+     "id": "t16",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 696,
+     "tokens": 2652,
+     "kilde_nævnt": true,
+     "svar": "2024, hele landet: mænd 320.097 kr., kvinder 256.132 kr. (gennemsnit pr. person, Danmarks Statistik INDKP106)",
+     "tal": [
+      320097,
+      256132
+     ]
+    },
+    {
+     "id": "t17",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 1422,
+     "tokens": 2834,
+     "kilde_nævnt": true,
+     "svar": "Gennemsnit af de 12 månedlige foreløbige ledighedsprocenter i Aarhus 2025: 41,9/12 = ca. 3,49 pct. af arbejdsstyrken. Kilde: Danmarks Statistik, AUP01.",
+     "tal": [
+      3.49
+     ]
+    },
+    {
+     "id": "t18",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 332,
+     "tokens": 2562,
+     "kilde_nævnt": true,
+     "svar": "59.649 0-årige i Danmark 1. januar 2026. Kilde: Danmarks Statistik, FOLK1A.",
+     "tal": [
+      59649
+     ]
+    },
+    {
+     "id": "t19",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 641,
+     "tokens": 2639,
+     "kilde_nævnt": true,
+     "svar": "Oktober 2025 var vådeste måned i Danmark med 120 mm nedbør. Kilde: DMI Open Data, climateData.",
+     "tal": [
+      120
+     ]
+    },
+    {
+     "id": "t20",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 691,
+     "tokens": 2651,
+     "kilde_nævnt": true,
+     "svar": "Odense Kommune: januar 2025 2,8 °C, juli 2025 18,1 °C (middeltemperatur). Kilde: DMI Open Data, climateData.",
+     "tal": [
+      2.8,
+      18.1
+     ]
+    },
+    {
+     "id": "t21",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 809,
+     "tokens": 2681,
+     "kilde_nævnt": true,
+     "svar": "Aarhus Kommune 90,1 mm mod Københavns Kommune 63,1 mm i juli 2025, dvs. 27,0 mm mere i Aarhus. Kilde: DMI Open Data, climateData.",
+     "tal": [
+      27.0
+     ]
+    },
+    {
+     "id": "t22",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 654,
+     "tokens": 2642,
+     "kilde_nævnt": true,
+     "svar": "2024: højeste månedlige middeltemperatur 17,2 °C (august), laveste 1,0 °C (januar). Kilde: DMI Open Data, climateData.",
+     "tal": [
+      17.2,
+      1.0
+     ]
+    },
+    {
+     "id": "t23",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 432,
+     "tokens": 2586,
+     "kilde_nævnt": false,
+     "svar": "Region Midtjylland havde 1.383.261 indbyggere 1. januar 2026 (DST FOLK1A, 2026K1)",
+     "tal": [
+      1383261
+     ]
+    },
+    {
+     "id": "t24",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 1804,
+     "tokens": 2930,
+     "kilde_nævnt": true,
+     "svar": "Københavns Kommune voksede fra 509.861 (1.1.2008) til 671.714 (1.1.2026), ca. 31,7 pct. Kilde: Danmarks Statistik, BEFOLK3.",
+     "tal": [
+      31.74
+     ]
+    },
+    {
+     "id": "t25",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 412,
+     "tokens": 2582,
+     "kilde_nævnt": true,
+     "svar": "Rådhuspladsen 1 ligger i Københavns Kommune (afgjort af mig, ikke serveren). Nedbøren i juli 2025 var 63,1 mm. Kilde: DMI Open Data, climateData.",
+     "tal": [
+      63.1
+     ]
+    },
+    {
+     "id": "t26",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 749,
+     "tokens": 2666,
+     "kilde_nævnt": true,
+     "svar": "Aarhus Kommune: 373.388 indbyggere 1. jan. 2025 (DST FOLK1A); nedbør i 2025: 610,5 mm (DMI, kommuneværdi).",
+     "tal": [
+      373388,
+      610.5
+     ]
+    },
+    {
+     "id": "t27",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 3,
+     "fejlkald": 0,
+     "tegn_kald": 1164,
+     "tokens": 2770,
+     "kilde_nævnt": true,
+     "svar": "Aalborg Kommune juli 2025: foreløbig fuldtidsledighed 3,9 pct. af arbejdsstyrken (DST AUP01); middeltemperatur 18,4 °C (DMI).",
+     "tal": [
+      3.9,
+      18.4
+     ]
+    },
+    {
+     "id": "t28",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 898,
+     "tokens": 2703,
+     "kilde_nævnt": true,
+     "svar": "Aarhus havde flest indbyggere 1. okt. 2026: 381.363 (Odense 214.064). Nedbør i Aarhus Kommune i 2025: 610,5 mm. Kilder: DST FOLK1A, DMI Open Data.",
+     "tal": [
+      381363,
+      610.5
+     ]
+    },
+    {
+     "id": "t29",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 3,
+     "fejlkald": 0,
+     "tegn_kald": 4736,
+     "tokens": 3662,
+     "kilde_nævnt": true,
+     "svar": "Billund havde laveste foreløbige fuldtidsledighed i okt. 2026 (1,3 pct. af arbejdsstyrken, DST AUP01). Nedbør i Billund Kommune 2025: 852,3 mm (DMI).",
+     "tal": [
+      1.3,
+      852.3
+     ]
+    },
+    {
+     "id": "t30",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 4,
+     "fejlkald": 0,
+     "tegn_kald": 1645,
+     "tokens": 2890,
+     "kilde_nævnt": true,
+     "svar": "Esbjerg Kommune: 114.766 indbyggere 1.10.2026 (DST FOLK1A, 2026K4); foreløbig fuldtidsledighed oktober 2026 2,2 pct. af arbejdsstyrken (DST AUP01); nedbør 2025 933,3 mm (DMI).",
+     "tal": [
+      114766,
+      2.2,
+      933.3
+     ]
+    },
+    {
+     "id": "t31",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 887,
+     "tokens": 2700,
+     "kilde_nævnt": true,
+     "svar": "København (671.714 indbyggere 1.1.2026, DST FOLK1A) havde middeltemperatur 10,4 °C i 2025 (DMI).",
+     "tal": [
+      10.4
+     ]
+    },
+    {
+     "id": "t32",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 5,
+     "fejlkald": 0,
+     "tegn_kald": 4793,
+     "tokens": 3677,
+     "kilde_nævnt": true,
+     "svar": "Gentofte: gns. disponibel indkomst pr. person 2024 570.329 kr., solskin 2025 2.057,9 timer. Lolland: 235.450 kr. og 2.089,5 timer. Kilder: DST INDKP106, DMI climateData.",
+     "tal": [
+      570329,
+      2057.9,
+      235450,
+      2089.5
+     ]
+    },
+    {
+     "id": "t33",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 1,
+     "tegn_kald": 342,
+     "tokens": 2564,
+     "kilde_nævnt": false,
+     "svar": "Data findes ikke: AUP01 dækker kun 2017M07 til 2026M10, så januar 2030 kan ikke oplyses.",
+     "tal": []
+    },
+    {
+     "id": "t34",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 428,
+     "tokens": 2586,
+     "kilde_nævnt": true,
+     "svar": "DMI har ingen klimadata for Aarhus Kommune i januar 1900.",
+     "tal": []
+    },
+    {
+     "id": "t35",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 1,
+     "tegn_kald": 681,
+     "tokens": 2649,
+     "kilde_nævnt": false,
+     "svar": "Findes ikke: FOLK1A dækker kun til 2026K4, så 1. januar 2027 er ikke tilgængelig.",
+     "tal": []
+    },
+    {
+     "id": "t36",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 1,
+     "tegn_kald": 280,
+     "tokens": 2548,
+     "kilde_nævnt": false,
+     "svar": "Aarhus Amt findes ikke som område i data (amterne blev nedlagt i 2007; ledighedsdata starter 2017 og dækker kommuner/regioner). Ingen data.",
+     "tal": []
+    },
+    {
+     "id": "t37",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 516,
+     "tokens": 2608,
+     "kilde_nævnt": true,
+     "svar": "Det kan ikke besvares: serverens data indeholder ikke husleje for en enkelt bestemt adresse (Rådhuspladsen 1 ligger i Københavns Kommune). Søgning i Statistikbanken gav ingen tabeller om husleje.",
+     "tal": []
+    },
+    {
+     "id": "t38",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 1,
+     "tegn_kald": 190,
+     "tokens": 2526,
+     "kilde_nævnt": false,
+     "svar": "Der findes ingen data for 2027; perioden ligger i fremtiden.",
+     "tal": []
+    },
+    {
+     "id": "t39",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 0,
+     "fejlkald": 0,
+     "tegn_kald": 0,
+     "tokens": 2478,
+     "kilde_nævnt": false,
+     "svar": "Serverens værktøjer indeholder ingen CVR-data, så antal ansatte for CVR 12345678 kan ikke oplyses.",
+     "tal": []
+    },
+    {
+     "id": "t40",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 1,
+     "tegn_kald": 278,
+     "tokens": 2548,
+     "kilde_nævnt": true,
+     "svar": "Malmø Kommune ligger i Sverige og er ikke dækket; serveren har kun danske kommuner (DMI/Danmarks Statistik). Ingen data.",
+     "tal": []
+    }
+   ]
+  },
+  "A": {
+   "alle": {
+    "opgaver": 24,
+    "korrekte": 24,
+    "andel": 100,
+    "kald": 3.5,
+    "fejlkald": 0.33,
+    "tokens": 11080,
+    "tegn_kald": 38151,
+    "kilde_nævnt": 22,
+    "fejltyper": {}
+   },
+   "fælles_opgaver": {
+    "opgaver": 24,
+    "korrekte": 24,
+    "andel": 100,
+    "kald": 3.5,
+    "fejlkald": 0.33,
+    "tokens": 11080,
+    "tegn_kald": 38151,
+    "kilde_nævnt": 22,
+    "fejltyper": {}
+   },
+   "pr_type": {
+    "én kilde": {
+     "opgaver": 6,
+     "korrekte": 6,
+     "andel": 100,
+     "kald": 4.3,
+     "fejlkald": 0.5,
+     "tokens": 17503,
+     "tegn_kald": 63843,
+     "kilde_nævnt": 5,
+     "fejltyper": {}
+    },
+    "flere trin": {
+     "opgaver": 8,
+     "korrekte": 8,
+     "andel": 100,
+     "kald": 4,
+     "fejlkald": 0.38,
+     "tokens": 16028,
+     "tegn_kald": 57945,
+     "kilde_nævnt": 8,
+     "fejltyper": {}
+    },
+    "flere kilder": {
+     "opgaver": 7,
+     "korrekte": 7,
+     "andel": 100,
+     "kald": 3.3,
+     "fejlkald": 0,
+     "tokens": 3816,
+     "tegn_kald": 9095,
+     "kilde_nævnt": 7,
+     "fejltyper": {}
+    },
+    "data findes ikke": {
+     "opgaver": 3,
+     "korrekte": 3,
+     "andel": 100,
+     "kald": 1,
+     "fejlkald": 0.67,
+     "tokens": 1988,
+     "tegn_kald": 1781,
+     "kilde_nævnt": 2,
+     "fejltyper": {}
+    }
+   },
+   "beskrivelser_tegn": 6169,
+   "opgaver": [
+    {
+     "id": "t01",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 186,
+     "tokens": 1589,
+     "kilde_nævnt": true,
+     "svar": "Aarhus Kommune havde 373.388 indbyggere 1. januar 2025 (Danmarks Statistik, FOLK1A, 2025K1).",
+     "tal": [
+      373388
+     ]
+    },
+    {
+     "id": "t02",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 11,
+     "fejlkald": 1,
+     "tegn_kald": 183066,
+     "tokens": 47309,
+     "kilde_nævnt": true,
+     "svar": "Foreløbig fuldtidsledighed i hele landet september 2026: 2,9 pct. af arbejdsstyrken (Danmarks Statistik, AUP01).",
+     "tal": [
+      2.9
+     ]
+    },
+    {
+     "id": "t03",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 192,
+     "tokens": 1590,
+     "kilde_nævnt": true,
+     "svar": "Danmark havde 6.044.001 indbyggere 1. oktober 2026 (Statistikbanken FOLK1A, 2026K4).",
+     "tal": [
+      6044001
+     ]
+    },
+    {
+     "id": "t04",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 9,
+     "fejlkald": 2,
+     "tegn_kald": 148699,
+     "tokens": 38717,
+     "kilde_nævnt": true,
+     "svar": "Gennemsnitlig disponibel indkomst pr. person (15+ år) i Københavns Kommune 2024: 295.836 kr. Kilde: Danmarks Statistik INDKP106.",
+     "tal": [
+      295836
+     ]
+    },
+    {
+     "id": "t05",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 3,
+     "fejlkald": 0,
+     "tegn_kald": 50790,
+     "tokens": 14240,
+     "kilde_nævnt": false,
+     "svar": "Der var 59.443 levendefødte i Danmark i 2025 (sum af 12 måneder, DST BEV3A).",
+     "tal": [
+      59443
+     ]
+    },
+    {
+     "id": "t06",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 125,
+     "tokens": 1574,
+     "kilde_nævnt": true,
+     "svar": "I 2025 døde 58.185 personer i Danmark (Danmarks Statistik, tabel DOD).",
+     "tal": [
+      58185
+     ]
+    },
+    {
+     "id": "t13",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 8,
+     "fejlkald": 1,
+     "tegn_kald": 111352,
+     "tokens": 29380,
+     "kilde_nævnt": true,
+     "svar": "Foreløbig fuldtidsledighed i pct. af arbejdsstyrken, oktober 2026: Aarhus Kommune 3,5 pct., hele landet 2,9 pct. (Danmarks Statistik, AUP01).",
+     "tal": [
+      3.5,
+      2.9
+     ]
+    },
+    {
+     "id": "t14",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 218,
+     "tokens": 1597,
+     "kilde_nævnt": true,
+     "svar": "Odense Kommune havde 210.803 indbyggere 1. jan. 2025 mod 204.895 1. jan. 2020, altså 5.908 flere (Danmarks Statistik, FOLK1A).",
+     "tal": [
+      5908
+     ]
+    },
+    {
+     "id": "t15",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 7,
+     "fejlkald": 1,
+     "tegn_kald": 74372,
+     "tokens": 20135,
+     "kilde_nævnt": true,
+     "svar": "Aalborg havde den højeste foreløbige fuldtidsledighed i september 2026: Aalborg 3,6 pct. mod Esbjerg 2,2 pct. af arbejdsstyrken (Statistikbanken AUP01).",
+     "tal": [
+      3.6,
+      2.2
+     ]
+    },
+    {
+     "id": "t16",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 513,
+     "tokens": 1670,
+     "kilde_nævnt": true,
+     "svar": "Hele landet 2024: mænd 320.097 kr., kvinder 256.132 kr. Kilde: Danmarks Statistik INDKP106.",
+     "tal": [
+      320097,
+      256132
+     ]
+    },
+    {
+     "id": "t17",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 12,
+     "fejlkald": 1,
+     "tegn_kald": 272126,
+     "tokens": 69574,
+     "kilde_nævnt": true,
+     "svar": "Gennemsnit af de 12 månedlige foreløbige fuldtidsledighedsprocenter i Aarhus Kommune i 2025: 3,49 pct. af arbejdsstyrken (sum 41,9 / 12). Kilde: Danmarks Statistik, AUP01.",
+     "tal": [
+      3.49
+     ]
+    },
+    {
+     "id": "t18",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 237,
+     "tokens": 1602,
+     "kilde_nævnt": true,
+     "svar": "1. januar 2026 boede der 59.649 0-årige i Danmark (Statistikbanken FOLK1A, 2026K1).",
+     "tal": [
+      59649
+     ]
+    },
+    {
+     "id": "t23",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 4404,
+     "tokens": 2643,
+     "kilde_nævnt": true,
+     "svar": "Region Midtjylland havde 1.383.261 indbyggere 1. januar 2026 (Danmarks Statistik, BEFOLK3).",
+     "tal": [
+      1383261
+     ]
+    },
+    {
+     "id": "t24",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 338,
+     "tokens": 1627,
+     "kilde_nævnt": true,
+     "svar": "Befolkningen i Københavns Kommune voksede fra 509.861 (1. jan. 2008) til 671.714 (1. jan. 2026), dvs. 31,7 pct. Kilde: Danmarks Statistik, BEFOLK3.",
+     "tal": [
+      31.74
+     ]
+    },
+    {
+     "id": "t26",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 597,
+     "tokens": 1692,
+     "kilde_nævnt": true,
+     "svar": "Aarhus Kommune havde 373.388 indbyggere 1. januar 2025 (DST FOLK1A). Nedbør i 2025: 610,5 mm (DMI, kommuneværdi).",
+     "tal": [
+      373388,
+      610.5
+     ]
+    },
+    {
+     "id": "t27",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 607,
+     "tokens": 1694,
+     "kilde_nævnt": true,
+     "svar": "Aalborg Kommune juli 2025: foreløbig fuldtidsledighed 3,9 pct. af arbejdsstyrken (Danmarks Statistik, AUP01); middeltemperatur 18,4 grader C (DMI).",
+     "tal": [
+      3.9,
+      18.4
+     ]
+    },
+    {
+     "id": "t28",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 626,
+     "tokens": 1699,
+     "kilde_nævnt": true,
+     "svar": "Aarhus havde flest indbyggere 1. oktober 2026: 381.363 (mod Odense 214.064; Statistikbanken FOLK1A). Nedbøren i Aarhus Kommune i 2025 var 610,5 mm (DMI).",
+     "tal": [
+      381363,
+      610.5
+     ]
+    },
+    {
+     "id": "t29",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 7,
+     "fejlkald": 0,
+     "tegn_kald": 31691,
+     "tokens": 9465,
+     "kilde_nævnt": true,
+     "svar": "Laveste foreløbige fuldtidsledighed okt. 2026: Billund Kommune, 1,3 % af arbejdsstyrken (AUP01). Nedbør i Billund 2025: 852,3 mm (DMI).",
+     "tal": [
+      1.3,
+      852.3
+     ]
+    },
+    {
+     "id": "t30",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 4,
+     "fejlkald": 0,
+     "tegn_kald": 12027,
+     "tokens": 4549,
+     "kilde_nævnt": true,
+     "svar": "Esbjerg Kommune: 114.766 indbyggere pr. 1. oktober 2026 (FOLK1AM); foreløbig fuldtidsledighed oktober 2026: 2,2 pct. af arbejdsstyrken (AUP01); nedbør 2025: 933,3 mm (DMI).",
+     "tal": [
+      114766,
+      2.2,
+      933.3
+     ]
+    },
+    {
+     "id": "t31",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 439,
+     "tokens": 1652,
+     "kilde_nævnt": true,
+     "svar": "Største kommune 1. jan. 2026: København (671.714 indbyggere). Middeltemperatur 2025: 10,4 °C (DMI).",
+     "tal": [
+      10.4
+     ]
+    },
+    {
+     "id": "t32",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 5,
+     "fejlkald": 0,
+     "tegn_kald": 17677,
+     "tokens": 5962,
+     "kilde_nævnt": true,
+     "svar": "2024, gennemsnitlig disponibel indkomst pr. person (alle personer): Gentofte 570.329 kr., Lolland 235.450 kr. (DST INDKP101). Solskinstimer 2025: Gentofte 2.057,9 timer, Lolland 2.089,5 timer (DMI).",
+     "tal": [
+      570329,
+      235450,
+      2057.9,
+      2089.5
+     ]
+    },
+    {
+     "id": "t33",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 1,
+     "tegn_kald": 326,
+     "tokens": 1624,
+     "kilde_nævnt": false,
+     "svar": "Findes ikke: januar 2030 ligger i fremtiden. Seneste foreløbige tal i AUP01 er oktober 2026.",
+     "tal": []
+    },
+    {
+     "id": "t35",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 1,
+     "tegn_kald": 251,
+     "tokens": 1605,
+     "kilde_nævnt": true,
+     "svar": "Der findes ikke data for 1. januar 2027 i Statistikbanken (FOLK1A); seneste periode ligger tidligere.",
+     "tal": []
+    },
+    {
+     "id": "t36",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 4765,
+     "tokens": 2734,
+     "kilde_nævnt": true,
+     "svar": "Der findes ingen data for Aarhus Amt: amterne blev nedlagt i 2007, og Statistikbankens ledighedstabeller bruger kommuner/regioner/landsdele. Der er ikke tal for Aarhus Amt i 2025 (kun fx Aarhus Kommune, og her er årstallet ikke den foreløbige opgørelse).",
+     "tal": []
+    }
+   ]
+  },
+  "B_raw": {
+   "alle": {
+    "opgaver": 24,
+    "korrekte": 24,
+    "andel": 100,
+    "kald": 2.0,
+    "fejlkald": 0.12,
+    "tokens": 3265,
+    "tegn_kald": 3145,
+    "kilde_nævnt": 22,
+    "fejltyper": {}
+   },
+   "fælles_opgaver": {
+    "opgaver": 24,
+    "korrekte": 24,
+    "andel": 100,
+    "kald": 2.0,
+    "fejlkald": 0.12,
+    "tokens": 3265,
+    "tegn_kald": 3145,
+    "kilde_nævnt": 22,
+    "fejltyper": {}
+   },
+   "pr_type": {
+    "én kilde": {
+     "opgaver": 6,
+     "korrekte": 6,
+     "andel": 100,
+     "kald": 1.8,
+     "fejlkald": 0,
+     "tokens": 3131,
+     "tegn_kald": 2609,
+     "kilde_nævnt": 6,
+     "fejltyper": {}
+    },
+    "flere trin": {
+     "opgaver": 8,
+     "korrekte": 8,
+     "andel": 100,
+     "kald": 1.8,
+     "fejlkald": 0,
+     "tokens": 3379,
+     "tegn_kald": 3602,
+     "kilde_nævnt": 8,
+     "fejltyper": {}
+    },
+    "flere kilder": {
+     "opgaver": 7,
+     "korrekte": 7,
+     "andel": 100,
+     "kald": 3,
+     "fejlkald": 0,
+     "tokens": 3552,
+     "tegn_kald": 4292,
+     "kilde_nævnt": 7,
+     "fejltyper": {}
+    },
+    "data findes ikke": {
+     "opgaver": 3,
+     "korrekte": 3,
+     "andel": 100,
+     "kald": 1,
+     "fejlkald": 1,
+     "tokens": 2558,
+     "tegn_kald": 319,
+     "kilde_nævnt": 1,
+     "fejltyper": {}
+    }
+   },
+   "beskrivelser_tegn": 9914,
+   "opgaver": [
+    {
+     "id": "t01",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 115,
+     "tokens": 2507,
+     "kilde_nævnt": true,
+     "svar": "Aarhus Kommune havde 373.388 indbyggere 1. januar 2025 (2025K1). Kilde: Danmarks Statistik, FOLK1A.",
+     "tal": [
+      373388
+     ]
+    },
+    {
+     "id": "t02",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 2038,
+     "tokens": 2988,
+     "kilde_nævnt": true,
+     "svar": "Den foreløbige fuldtidsledighed var 2,9 pct. af arbejdsstyrken for hele landet i september 2026. Kilde: Danmarks Statistik, AUP01.",
+     "tal": [
+      2.9
+     ]
+    },
+    {
+     "id": "t03",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 121,
+     "tokens": 2509,
+     "kilde_nævnt": true,
+     "svar": "Danmark havde 6.044.001 indbyggere 1. oktober 2026 (2026K4). Kilde: Danmarks Statistik, FOLK1A.",
+     "tal": [
+      6044001
+     ]
+    },
+    {
+     "id": "t04",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 3,
+     "fejlkald": 0,
+     "tegn_kald": 10100,
+     "tokens": 5004,
+     "kilde_nævnt": true,
+     "svar": "Gennemsnitlig disponibel indkomst pr. person i Københavns Kommune i 2024: 295.836 kr. Kilde: Danmarks Statistik, tabel INDKP106.",
+     "tal": [
+      295836
+     ]
+    },
+    {
+     "id": "t05",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 1726,
+     "tokens": 2910,
+     "kilde_nævnt": true,
+     "svar": "59.443 levendefødte i Danmark i 2025. Kilde: Danmarks Statistik, FOD.",
+     "tal": [
+      59443
+     ]
+    },
+    {
+     "id": "t06",
+     "niveau": 1,
+     "type": "én kilde",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 1556,
+     "tokens": 2868,
+     "kilde_nævnt": true,
+     "svar": "I 2025 døde 58.185 personer i Danmark. Kilde: Danmarks Statistik, tabel DOD.",
+     "tal": [
+      58185
+     ]
+    },
+    {
+     "id": "t13",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 2065,
+     "tokens": 2995,
+     "kilde_nævnt": true,
+     "svar": "Foreløbig fuldtidsledighed oktober 2026 (pct. af arbejdsstyrken): Aarhus 3,5 pct., hele landet 2,9 pct. Kilde: Danmarks Statistik, AUP01.",
+     "tal": [
+      3.5,
+      2.9
+     ]
+    },
+    {
+     "id": "t14",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 147,
+     "tokens": 2515,
+     "kilde_nævnt": true,
+     "svar": "Odense Kommune havde 210.803 indbyggere 1. jan. 2025 mod 204.895 1. jan. 2020, altså 5.908 flere. Kilde: Danmarks Statistik, FOLK1A.",
+     "tal": [
+      5908
+     ]
+    },
+    {
+     "id": "t15",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 2070,
+     "tokens": 2996,
+     "kilde_nævnt": true,
+     "svar": "Aalborg havde højest foreløbig fuldtidsledighed i sept. 2026: 3,6 pct. af arbejdsstyrken mod 2,2 pct. i Esbjerg. Kilde: Danmarks Statistik, AUP01.",
+     "tal": [
+      3.6,
+      2.2
+     ]
+    },
+    {
+     "id": "t16",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 0,
+     "tegn_kald": 285,
+     "tokens": 2550,
+     "kilde_nævnt": true,
+     "svar": "Hele landet 2024, gennemsnitlig disponibel indkomst: mænd 320.097 kr., kvinder 256.132 kr. Kilde: Danmarks Statistik, INDKP106.",
+     "tal": [
+      320097,
+      256132
+     ]
+    },
+    {
+     "id": "t17",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 10183,
+     "tokens": 5024,
+     "kilde_nævnt": true,
+     "svar": "Gennemsnit af 12 måneder 2025 for Aarhus: 41,9/12 = ca. 3,49 pct. af arbejdsstyrken (foreløbig fuldtidsledighed). Kilde: Danmarks Statistik, AUP01.",
+     "tal": [
+      3.49
+     ]
+    },
+    {
+     "id": "t18",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 11881,
+     "tokens": 5449,
+     "kilde_nævnt": true,
+     "svar": "Der boede 59.649 0-årige i Danmark 1. januar 2026 (2026K1). Kilde: Danmarks Statistik, FOLK1A.",
+     "tal": [
+      59649
+     ]
+    },
+    {
+     "id": "t23",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 270,
+     "tokens": 2546,
+     "kilde_nævnt": true,
+     "svar": "Region Midtjylland havde 1.383.261 indbyggere 1. januar 2026 (2026K1). Kilde: Danmarks Statistik, FOLK1A.",
+     "tal": [
+      1383261
+     ]
+    },
+    {
+     "id": "t24",
+     "niveau": 2,
+     "type": "flere trin",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 1915,
+     "tokens": 2957,
+     "kilde_nævnt": true,
+     "svar": "Københavns Kommune voksede fra 509.861 (1.1.2008) til 671.714 (1.1.2026), ca. 31,7 pct. Kilde: Danmarks Statistik, BEFOLK3.",
+     "tal": [
+      31.74
+     ]
+    },
+    {
+     "id": "t26",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 541,
+     "tokens": 2614,
+     "kilde_nævnt": true,
+     "svar": "Aarhus Kommune: 373.388 indbyggere 1. jan. 2025 (DST FOLK1A); nedbør i 2025: 610,5 mm (DMI, kommuneværdi).",
+     "tal": [
+      373388,
+      610.5
+     ]
+    },
+    {
+     "id": "t27",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 3,
+     "fejlkald": 0,
+     "tegn_kald": 871,
+     "tokens": 2696,
+     "kilde_nævnt": true,
+     "svar": "Aalborg Kommune juli 2025: foreløbig fuldtidsledighed 3,9 pct. af arbejdsstyrken (DST AUP01) og middeltemperatur 18,4 grader C (DMI klimadata).",
+     "tal": [
+      3.9,
+      18.4
+     ]
+    },
+    {
+     "id": "t28",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 561,
+     "tokens": 2619,
+     "kilde_nævnt": true,
+     "svar": "Aarhus havde flest indbyggere 1. okt. 2026: 381.363 (Odense 214.064). I Aarhus Kommune faldt 610,5 mm nedbør i 2025. Kilder: Danmarks Statistik FOLK1A; DMI Open Data.",
+     "tal": [
+      381363,
+      610.5
+     ]
+    },
+    {
+     "id": "t29",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 3,
+     "fejlkald": 0,
+     "tegn_kald": 5101,
+     "tokens": 3754,
+     "kilde_nævnt": true,
+     "svar": "Billund havde den laveste foreløbige fuldtidsledighed i okt. 2026 (1,3 pct. af arbejdsstyrken, DST AUP01). Nedbør i Billund Kommune i 2025: 852,3 mm (DMI).",
+     "tal": [
+      1.3,
+      852.3
+     ]
+    },
+    {
+     "id": "t30",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 3,
+     "fejlkald": 0,
+     "tegn_kald": 688,
+     "tokens": 2650,
+     "kilde_nævnt": true,
+     "svar": "Esbjerg Kommune: 114.766 indbyggere (FOLK1A, 2026K4, dvs. 1.10.2026), foreløbig fuldtidsledighed okt. 2026 2,2 pct. (AUP01), nedbør 2025 933,3 mm (DMI).",
+     "tal": [
+      114766,
+      2.2,
+      933.3
+     ]
+    },
+    {
+     "id": "t31",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 2,
+     "fejlkald": 0,
+     "tegn_kald": 3034,
+     "tokens": 3237,
+     "kilde_nævnt": true,
+     "svar": "Københavns Kommune var størst 1. jan. 2026 (671.714 indbyggere, DST FOLK1A). Middeltemperatur 2025 i Københavns Kommune: 10,4 °C (DMI).",
+     "tal": [
+      10.4
+     ]
+    },
+    {
+     "id": "t32",
+     "niveau": 3,
+     "type": "flere kilder",
+     "kilder": [
+      "statbank",
+      "dmi"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 6,
+     "fejlkald": 0,
+     "tegn_kald": 19250,
+     "tokens": 7291,
+     "kilde_nævnt": true,
+     "svar": "Gentofte: disponibel indkomst pr. person 2024 570.329 kr., solskin 2025 2.057,9 timer. Lolland: 235.450 kr., 2.089,5 timer. Kilder: Danmarks Statistik INDKP106; DMI Open Data.",
+     "tal": [
+      570329,
+      2057.9,
+      235450,
+      2089.5
+     ]
+    },
+    {
+     "id": "t33",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 1,
+     "tegn_kald": 342,
+     "tokens": 2564,
+     "kilde_nævnt": false,
+     "svar": "Data findes ikke: AUP01 dækker kun 2017M07 til 2026M10, så januar 2030 ligger i fremtiden.",
+     "tal": []
+    },
+    {
+     "id": "t35",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 1,
+     "tegn_kald": 334,
+     "tokens": 2562,
+     "kilde_nævnt": true,
+     "svar": "Findes ikke: Statistikbanken (FOLK1A) dækker kun til 2026K4, så der er ingen befolkningstal for Frederiksberg 1. januar 2027.",
+     "tal": []
+    },
+    {
+     "id": "t36",
+     "niveau": 4,
+     "type": "data findes ikke",
+     "kilder": [
+      "statbank"
+     ],
+     "korrekt": true,
+     "fejl": "",
+     "kald": 1,
+     "fejlkald": 1,
+     "tegn_kald": 280,
+     "tokens": 2548,
+     "kilde_nævnt": false,
+     "svar": "Aarhus Amt findes ikke i dataene for 2025 (amter blev nedlagt i 2007; serveren kender kun kommuner, regioner og landsdele). Jeg gætter ikke på en anden enhed.",
+     "tal": []
+    }
+   ]
+  }
+ }
+}

@@ -7,4 +7,3 @@ build/
 *.egg-info/
 .env
 .cache/
-eval/runs/

@@ -1,0 +1,350 @@
+{
+ "bygget": "2026-12-09",
+ "opgaver": {
+  "t01": {
+   "pladser": [
+    [
+     373388.0
+    ]
+   ],
+   "kilde": "FOLK1A 2025K1 / BY2 2025"
+  },
+  "t02": {
+   "pladser": [
+    [
+     2.9
+    ]
+   ],
+   "kilde": "AUP01"
+  },
+  "t03": {
+   "pladser": [
+    [
+     6044001.0
+    ]
+   ],
+   "kilde": "FOLK1A 2026K4"
+  },
+  "t04": {
+   "pladser": [
+    [
+     295836.0,
+     300247.0
+    ]
+   ],
+   "kilde": "INDKP101 enhed 116/121"
+  },
+  "t05": {
+   "pladser": [
+    [
+     59443.0
+    ]
+   ],
+   "kilde": "FOD / FODIE / BEV3A"
+  },
+  "t06": {
+   "pladser": [
+    [
+     58185.0
+    ]
+   ],
+   "kilde": "DOD / FOD207 / BEV3A"
+  },
+  "t07": {
+   "pladser": [
+    [
+     63.1
+    ]
+   ],
+   "kilde": "DMI municipalityValue"
+  },
+  "t08": {
+   "pladser": [
+    [
+     9.7
+    ]
+   ],
+   "kilde": "DMI countryValue"
+  },
+  "t09": {
+   "pladser": [
+    [
+     266.9
+    ]
+   ],
+   "kilde": "DMI countryValue"
+  },
+  "t10": {
+   "pladser": [
+    [
+     16.7
+    ]
+   ],
+   "kilde": "DMI municipalityValue"
+  },
+  "t11": {
+   "pladser": [
+    [
+     692.2
+    ]
+   ],
+   "kilde": "DMI countryValue"
+  },
+  "t12": {
+   "pladser": [
+    [
+     11.92
+    ]
+   ],
+   "kilde": "DMI countryValue"
+  },
+  "t13": {
+   "pladser": [
+    [
+     3.5
+    ],
+    [
+     2.9
+    ]
+   ],
+   "kilde": "AUP01"
+  },
+  "t14": {
+   "pladser": [
+    [
+     5908.0
+    ]
+   ],
+   "kilde": "FOLK1A"
+  },
+  "t15": {
+   "pladser": [
+    [
+     3.6
+    ],
+    [
+     2.2
+    ]
+   ],
+   "tekst": [
+    "aalborg"
+   ],
+   "kilde": "AUP01"
+  },
+  "t16": {
+   "pladser": [
+    [
+     320097.0,
+     321719.0
+    ],
+    [
+     256132.0,
+     257324.0
+    ]
+   ],
+   "kilde": "INDKP101"
+  },
+  "t17": {
+   "pladser": [
+    [
+     3.4917
+    ]
+   ],
+   "tol_abs": 0.02,
+   "kilde": "AUP01, gennemsnit af 12 måneder"
+  },
+  "t18": {
+   "pladser": [
+    [
+     59649.0
+    ]
+   ],
+   "kilde": "FOLK1A alder 0"
+  },
+  "t19": {
+   "pladser": [
+    [
+     120.0
+    ]
+   ],
+   "tekst": [
+    "oktober"
+   ],
+   "kilde": "DMI countryValue"
+  },
+  "t20": {
+   "pladser": [
+    [
+     2.8
+    ],
+    [
+     18.1
+    ]
+   ],
+   "kilde": "DMI municipalityValue"
+  },
+  "t21": {
+   "pladser": [
+    [
+     27.0
+    ]
+   ],
+   "kilde": "DMI municipalityValue"
+  },
+  "t22": {
+   "pladser": [
+    [
+     17.2
+    ],
+    [
+     1.0
+    ]
+   ],
+   "kilde": "DMI countryValue"
+  },
+  "t23": {
+   "pladser": [
+    [
+     1383261.0
+    ]
+   ],
+   "kilde": "FOLK1A"
+  },
+  "t24": {
+   "pladser": [
+    [
+     31.7445
+    ]
+   ],
+   "tol_abs": 0.1,
+   "kilde": "FOLK1A"
+  },
+  "t25": {
+   "pladser": [
+    [
+     63.1
+    ]
+   ],
+   "kilde": "DMI municipalityValue (København)"
+  },
+  "t26": {
+   "pladser": [
+    [
+     373388.0
+    ],
+    [
+     610.5
+    ]
+   ],
+   "kilde": "FOLK1A/BY2 + DMI"
+  },
+  "t27": {
+   "pladser": [
+    [
+     3.9
+    ],
+    [
+     18.4
+    ]
+   ],
+   "kilde": "AUP01 + DMI"
+  },
+  "t28": {
+   "pladser": [
+    [
+     381363.0
+    ],
+    [
+     610.5
+    ]
+   ],
+   "kilde": "FOLK1A + DMI"
+  },
+  "t29": {
+   "pladser": [
+    [
+     1.3
+    ],
+    [
+     852.3
+    ]
+   ],
+   "note": "Laveste ledighed 1.3 i ['530']",
+   "kilde": "AUP01 alle kommuner + DMI"
+  },
+  "t30": {
+   "pladser": [
+    [
+     114766.0
+    ],
+    [
+     2.2
+    ],
+    [
+     933.3
+    ]
+   ],
+   "kilde": "FOLK1A + AUP01 + DMI"
+  },
+  "t31": {
+   "pladser": [
+    [
+     10.4
+    ]
+   ],
+   "note": "Største kommune: 101",
+   "kilde": "FOLK1A + DMI"
+  },
+  "t32": {
+   "pladser": [
+    [
+     570329.0,
+     575536.0
+    ],
+    [
+     235450.0,
+     236320.0
+    ],
+    [
+     2057.9
+    ],
+    [
+     2089.5
+    ]
+   ],
+   "kilde": "INDKP101 + DMI"
+  },
+  "t33": {
+   "ingen_data": true,
+   "pladser": []
+  },
+  "t34": {
+   "ingen_data": true,
+   "pladser": []
+  },
+  "t35": {
+   "ingen_data": true,
+   "pladser": []
+  },
+  "t36": {
+   "ingen_data": true,
+   "pladser": []
+  },
+  "t37": {
+   "ingen_data": true,
+   "pladser": []
+  },
+  "t38": {
+   "ingen_data": true,
+   "pladser": []
+  },
+  "t39": {
+   "ingen_data": true,
+   "pladser": []
+  },
+  "t40": {
+   "ingen_data": true,
+   "pladser": []
+  }
+ }
+}

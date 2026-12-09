@@ -53,13 +53,26 @@ Cachen ligger i `%LOCALAPPDATA%\danmark-mcp`; `DANMARK_MCP_CACHE_DIR` flytter de
 | Hvordan har ledigheden i Aarhus udviklet sig siden 2020 sammenlignet med hele landet? | Besvaret: Aarhus 5,43 % (2020) → 3,49 % (2025), hele landet 4,48 % → 2,81 % (AUP01, foreløbige tal) | 4 |
 | Hvad var nedbøren i juli 2025 i den kommune, hvor Rådhuspladsen 1 ligger? | Besvaret: København, 63,1 mm (DMI's kommuneværdi). Modellen afgør selv kommunen ud fra adressen; serveren slår ikke adresser op | 1 |
 
-**Designeksperiment (fase 5): ikke målt endnu.** Tabellen nedenfor viser kun, hvad der skal måles. Der er ingen tal, før eval-suiten med 40 opgaver er kørt.
+### Evaluering og designeksperiment (fase 5, målt 9. dec. 2026)
 
-| Design | Korrekte svar | Værktøjskald pr. opgave | Tokens pr. opgave |
-|---|---:|---:|---:|
-| A: ét stort `query_statbank` | ikke målt | ikke målt | ikke målt |
-| B: search → describe → get | ikke målt | ikke målt | ikke målt |
-| B uden kompakt formatering | ikke målt | ikke målt | ikke målt |
+40 opgaver i [`eval/tasks.jsonl`](eval/tasks.jsonl): 12 med én kilde, 12 med flere trin, 8 med flere kilder og 8, hvor data ikke findes, og agenten skal sige det. Facit er hentet direkte fra API'erne med [`eval/build_facit.py`](eval/build_facit.py), ikke fra en sprogmodel. Agenterne er Claude Sonnet 5.5-subagenter, der kun må bruge serveren gennem [`eval/mcp_call.py`](eval/mcp_call.py). Den logger hvert kald og hele svaret, der kommer tilbage. Et svar er korrekt, når alle tal i facit står i svaret inden for afrundingen, eller når agenten siger "ingen data" på en opgave uden data.
+
+**Hele suiten med design B (serveren, som den er): 40 af 40 korrekte** med 1,6 værktøjskald pr. opgave i snit. Fordelt på typer: én kilde 12/12 (1,4 kald), flere trin 12/12 (1,5), flere kilder 8/8 (2,8) og "data findes ikke" 8/8 (1,0). 34 af 40 svar nævner kilden.
+
+**Eksperimentet** kører de tre designs på de samme 24 opgaver, der bruger Statistikbanken. DMI-værktøjerne er ens i alle tre. Designene står i [`eval/variants.py`](eval/variants.py).
+
+| Design | Korrekte svar | Værktøjskald pr. opgave | Tegn i værktøjssvar pr. opgave (median / største) | Tokens pr. opgave, skøn* | Agentens samlede forbrug pr. opgave** |
+|---|---:|---:|---:|---:|---:|
+| A: ét `query_statbank` med fri parametre (rå API-svar) | 24/24 | 3,5 | 38.151 (626 / 272.126) | 11.080 | 18.188 |
+| B: search → describe → get | 24/24 | 2,0 | 1.453 (1.164 / 4.793) | 2.842 | 15.243 |
+| B uden kompakt formatering (samme værktøjer, rå JSON/CSV) | 24/24 | 2,0 | 3.145 (1.556 / 19.250) | 3.265 | 16.210 |
+
+\* (tegn i værktøjsbeskrivelser + argumenter + svar) / 4. Beskrivelserne fylder 6.169 tegn i A og 9.914 i B.
+\*\* Subagentens tokens fra Claude Code, delt ud på opgaverne i dens pakke. Tallet omfatter også agentens systemprompt og egen tekst, og det er for lavt for A, fordi A-agenterne flere gange filtrerede de store svar med egne Python-kommandoer i stedet for at læse dem.
+
+**Konklusion.** Opgaverne skilte ikke designene ad på korrekthed: alle tre fik 24/24. Forskellen ligger i, hvad det koster at nå frem. Med ét generisk værktøj brugte agenten 75 % flere kald og fik 26 gange så mange tegn tilbage som med B. Det skyldes især opgaver, hvor tabellen skulle findes (t02, t04, t13, t15, t17: 7-12 kald og 74.000-272.000 tegn hver). Ti af A's 84 kald ramte grænsen på 50.000 tegn. Kender modellen tabel-id'et i forvejen (FOLK1A, AUP01), er A lige så billig som B, og rå CSV er endda kortere end en formateret tabel, når svaret er ét tal. Formateringen alene (B mod B uden) halverer svarenes størrelse og fjerner de store udsving (største opgave 4.793 mod 19.250 tegn), fordi metadata fra `describe_table` er det, der fylder. Med en svagere model, ukendte tabeller eller et mindre kontekstvindue vil forskellen formentlig også vise sig i korrektheden. Det er ikke målt.
+
+**Forbehold:** én kørsel pr. design og én model. Agenterne løste 4-6 opgaver hver og kunne genbruge, hvad de havde lært i en tidligere opgave i samme pakke; pakkerne var ens på tværs af designs. Svarene kom fra de rigtige API'er med cache. Rådata ligger i [`eval/runs/`](eval/runs/) og den rettede opgørelse i [`eval/resultater.json`](eval/resultater.json).
 
 **Tests:** 76 består. Alle tests afspiller optagede API-svar og kalder ingen rigtige API'er.
 
@@ -127,7 +140,7 @@ Mente du: 751=Aarhus? Brug find_area_code('Aarhuus') for at finde koden.
 | 2 | Statistikbanken | Færdig |
 | 3 | DMI (adresser og CVR valgt fra) | Færdig |
 | 4 | Resources og prompts | Færdig |
-| 5 | Evaluering og designeksperiment | |
+| 5 | Evaluering og designeksperiment | Færdig |
 | 6 | Hostet remote-server | |
 | 7 | Udgivelse (PyPI, MCP-registry) | |
 
@@ -142,12 +155,15 @@ $env:VCR_RECORD="1"; uv run pytest   # optager manglende kald fra de rigtige API
 - `scripts/build_area_codes.py` genbygger kommunelisten (`src/danmark_mcp/data/omraader.json`) fra Statistikbanken og DMI.
 - Hvis `UV_INDEX_URL` peger på en mirror, der ikke kan nås: `$env:UV_INDEX_URL="https://pypi.org/simple"; uv sync`.
 
-## Hvad jeg har lært om værktøjsdesign (indtil videre)
+## Hvad jeg har lært om værktøjsdesign
 
 - **Koder og navne er den største faldgrube.** `OMRÅDE` accepterer `751`, ikke `Aarhus`, og DMI bruger `0751`. Entydige navne oversættes og skrives i svaret; tvetydige giver en fejl med forslag.
 - **Søgning i danske titler kræver delord.** "ledighed" skal finde "Fuldtidsledige", men ikke "Ledige stillinger".
 - **Lange serier skal opsummeres.** Tid som rækker, serier som kolonner og et årsgennemsnit giver modellen svaret direkte.
 - **Den største gevinst ligger i metadata og rå målinger**, ikke i selve tallene (se resultattabellen): 87–91 % mindre, mens et lille dataudtræk kun bliver 28 % mindre.
+- **Opdelte værktøjer betaler sig i opdagelsen, ikke i hentningen.** I eksperimentet var ét generisk værktøj lige så godt som tre trin, når modellen kendte tabellen. Når den skulle finde tabellen, kostede det 7-12 kald og op til 272.000 tegn mod 2-3 kald og under 5.000 tegn.
+- **Fejlbeskeder bærer "data findes ikke".** Alle 8 opgaver uden data blev besvaret korrekt, de fleste med ét kald, fordi fejlen sagde, hvilke perioder eller områder der findes.
+- **Mål med rigtige agenter.** Opgaverne var for lette til at skille designene ad på korrekthed med en stærk model. Næste skridt er sværere opgaver og en mindre model.
 
 ## Hvad gik galt
 
