@@ -2,7 +2,7 @@
 
 En MCP-server, der giver AI-agenter adgang til danske offentlige data (Danmarks Statistik og DMI) og svarer med kompakte tabeller med enhed og kildeangivelse.
 
-> **Status:** fase 1–3 er færdige. Statistikbanken og DMI virker uden nøgler. Adresseopslag og CVR er valgt fra, fordi begge kræver registrering (se "Hvad gik galt"). Design og kilder: [docs/datakilder.md](docs/datakilder.md) og [docs/vaerktoejsdesign.md](docs/vaerktoejsdesign.md).
+> **Status:** fase 1–4 er færdige. Statistikbanken og DMI virker uden nøgler. Adresseopslag og CVR er valgt fra, fordi begge kræver registrering (se "Hvad gik galt"). Design og kilder: [docs/datakilder.md](docs/datakilder.md) og [docs/vaerktoejsdesign.md](docs/vaerktoejsdesign.md).
 
 ## Quickstart
 
@@ -61,7 +61,7 @@ Cachen ligger i `%LOCALAPPDATA%\danmark-mcp`; `DANMARK_MCP_CACHE_DIR` flytter de
 | B: search → describe → get | ikke målt | ikke målt | ikke målt |
 | B uden kompakt formatering | ikke målt | ikke målt | ikke målt |
 
-**Tests:** 68 består. Alle tests afspiller optagede API-svar og kalder ingen rigtige API'er.
+**Tests:** 76 består. Alle tests afspiller optagede API-svar og kalder ingen rigtige API'er.
 
 ## Værktøjer
 
@@ -76,6 +76,24 @@ Alle værktøjer er skrivebeskyttede (`readOnlyHint: true`), og hvert svar slutt
 | `get_climate_data` | DMI's kvalitetskontrollerede klimadata for kommune, hele landet eller station | `get_climate_data("Aarhus", "nedbør", start="2025-07")` → 90,1 mm |
 | `find_weather_stations` | Nærmeste aktive DMI-stationer og hvad de måler | `find_weather_stations("Odense", parameter="nedbør")` → 05408, 06120, … |
 | `get_weather_observations` | Rå målinger fra én station, lagt sammen pr. time eller døgn | `get_weather_observations("06180", "temperatur")` → seneste 24 timer |
+
+## Resources og prompts
+
+I Claude Desktop vælges de under "+" (resources) og "/" (prompts). Andre klienter viser dem tilsvarende.
+
+| Resource | Indhold |
+|---|---|
+| `danmark://kommuner` | Alle 98 kommuner og 5 regioner med DST-kode (Statistikbanken) og DMI/DAGI-kode |
+| `danmark://statbank/emner` | Statistikbankens emner og underemner med antal tabeller og eksempler (2.318 aktive tabeller) |
+| `danmark://dmi/parametre` | DMI's klima- og observationsparametre med enhed og de danske ord, værktøjerne forstår |
+| `danmark://kilder/statistikbanken`, `danmark://kilder/dmi` | Hvad kilden er, værktøjer, faldgruber, licens og kildeangivelse |
+
+| Prompt | Argumenter | Hvad den gør |
+|---|---|---|
+| `kommuneprofil` | `kommune` | Befolkning, ledighed, disponibel indkomst og klima for kommunen og hele landet. Kommunen slås op først, så prompten indeholder de rigtige koder og konkrete kald (FOLK1A, AUP01, INDKP101, DMI) |
+| `sammenlign_kommuner` | `kommune_a`, `kommune_b`, `emne` | Finder en tabel med kommunetal om emnet (eller DMI's klimadata) og viser kommunerne side om side |
+
+Ukendte kommuner giver en fejl med forslag, før prompten sendes. Kaldene i `kommuneprofil` er kørt mod de rigtige API'er 9. dec. 2026 (Aarhus: 381.363 indbyggere i 2026K4, 610,5 mm nedbør i 2025).
 
 Eksempel på et svar (afkortet):
 
@@ -108,7 +126,7 @@ Mente du: 751=Aarhus? Brug find_area_code('Aarhuus') for at finde koden.
 | 1 | Undersøgelse og design | Færdig |
 | 2 | Statistikbanken | Færdig |
 | 3 | DMI (adresser og CVR valgt fra) | Færdig |
-| 4 | Resources og prompts | |
+| 4 | Resources og prompts | Færdig |
 | 5 | Evaluering og designeksperiment | |
 | 6 | Hostet remote-server | |
 | 7 | Udgivelse (PyPI, MCP-registry) | |

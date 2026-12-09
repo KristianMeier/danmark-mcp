@@ -7,6 +7,7 @@ import logging
 
 from mcp.server.mcpserver import MCPServer
 
+from danmark_mcp import prompts, resources
 from danmark_mcp.shared.cache import default_cache
 from danmark_mcp.shared.config import load_dotenv
 from danmark_mcp.sources.dmi.client import DmiClient
@@ -25,7 +26,8 @@ INSTRUCTIONS = (
     "DMI 4 cifre (0101). Serveren slår ikke adresser op: afgør selv, hvilken kommune en adresse "
     "ligger i, og sig det til brugeren. "
     "Alle værktøjer er skrivebeskyttede. Hvert svar slutter med en kildelinje, som skal gengives "
-    "for brugeren. Findes data ikke, så sig det i stedet for at gætte."
+    "for brugeren. Findes data ikke, så sig det i stedet for at gætte. "
+    "Resources: danmark://kommuner (alle koder), danmark://statbank/emner, danmark://dmi/parametre."
 )
 
 
@@ -38,6 +40,8 @@ def create_server(statbank: StatbankService | None = None, dmi: DmiService | Non
         dmi = dmi or DmiService(DmiClient(cache=cache))
     register_statbank(server, statbank)
     register_dmi(server, dmi)
+    resources.register(server, statbank)
+    prompts.register(server)
     return server
 
 

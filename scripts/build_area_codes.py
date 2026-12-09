@@ -49,8 +49,8 @@ def main() -> None:
     for code, entry in areas.items():
         if entry["type"] == "region":
             region = entry["name"]
-        elif entry["type"] == "kommune" and region:
-            entry["region"] = region
+        elif entry["type"] == "kommune" and region and code != "411":
+            entry["region"] = region  # Christiansø (411) hører ikke til nogen region
     # Punkt pr. kommune fra DMI. Filteret matcher periodens start i UTC (årsværdien for 2024 starter
     # 2023-12-31T23:00Z), så vinduet går over årsskiftet.
     url = "https://opendataapi.dmi.dk/v2/climateData/collections/municipalityValue/items"
