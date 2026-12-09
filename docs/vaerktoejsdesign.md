@@ -125,3 +125,11 @@ Målinger pr. opgave: korrekt svar (check-funktion mod facit hentet direkte fra 
 - **get_data:** grænse på 5.000 celler, tjekket før kaldet. Tid accepterer også `latest:N` og årstal (udvides til alle perioder i året). 4-cifrede DAGI-koder (`0751`) accepteres og oversættes. Lange serier (>12 perioder, ≤6 serier) vises med tid som rækker plus opsummering med årsgennemsnit.
 - **Kun tekst:** `structured_output=False` på alle værktøjer (SDK 2.x laver ellers struktureret output af `str`).
 - **find_area_code** er annoteret `open_world_hint=False`, fordi den ikke kalder noget API.
+
+## Ændringer under implementeringen (fase 3)
+
+- **`locate_point` udgår.** Bifrost, der afløste DAWA, har intet omvendt opslag (koordinat → kommune). `find_weather_stations` tager stadig koordinater.
+- **`lookup_address`** bruger Bifrost `/resolve` og registreres kun, når `DATAFORSYNINGEN_TOKEN` er sat. Svaret giver kommunekoden i begge former (DAGI 0101 og DST 101) og et konkret næste kald.
+- **`get_weather_observations`** har `aggregate="auto"`: pr. time op til 48 timer, ellers pr. døgn. Højst 92 dage; længere perioder henvises til `get_climate_data`.
+- **`get_climate_data`** tager ikke regioner (DMI har kun kommuner, land og stationer) og giver en fejl med forklaring.
+- **Kildelinjen for DMI og Dataforsyningen** har link til licensen og siger, når danmark-mcp har lagt værdier sammen, fordi deres CC BY-vilkår kræver det.
