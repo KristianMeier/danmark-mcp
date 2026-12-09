@@ -20,6 +20,3 @@ def load_dotenv(path: Path | None = None) -> None:
         if key and value and key not in os.environ:
             os.environ[key] = value
 
-
-def dataforsyningen_token() -> str | None:
-    return os.environ.get("DATAFORSYNINGEN_TOKEN") or None

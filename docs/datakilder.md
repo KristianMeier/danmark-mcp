@@ -9,9 +9,9 @@ Status pr. 6. december 2026. Hver kilde er testet med et rigtigt kald fra udvikl
 | Danmarks Statistik, Statistikbanken API | Åben, ingen nøgle | Gratis | CC BY 4.0 | Virker (testet) | Ja |
 | DMI Open Data (metObs, climateData, forecastedr) | Åben, ingen nøgle siden 2. dec. 2025 | Gratis | CC BY 4.0 (se note) | Virker (testet) | Ja |
 | Adresser og geografi (DAWA) | **Lukket 1. okt. 2026** | | | Svarer 401 | Nej |
-| Adresser (Dataforsyningen: **Bifrost**) | Brugerkonto og API-nøgle (personlig nøgle: højst 14 dage) | Gratis | CC BY 4.0, kreditér Klimadatastyrelsen | Klar i koden, afventer nøgle | Ja (besluttet 6. dec. 2026) |
+| Adresser (Dataforsyningen: **Bifrost**) | Brugerkonto og API-nøgle (personlig nøgle: højst 14 dage) | Gratis | CC BY 4.0, kreditér Klimadatastyrelsen | Bygget, men ikke testet mod API | **Nej (fravalgt 9. dec. 2026)** |
 | Datafordeleren (DAR, DAGI) | Kræver bruger og API-nøgle | Gratis (ikke bekræftet) | CC BY 4.0 | Svarer 401 uden nøgle | Alternativ til ovenstående |
-| CVR via Datafordeleren (GraphQL) | Kræver bruger med MitID Erhverv | Gratis (ikke bekræftet) | Se note | Ikke testet | **Kræver din beslutning** |
+| CVR via Datafordeleren (GraphQL) | Kræver bruger med MitID Erhverv | Gratis (ikke bekræftet) | Se note | Ikke testet | **Nej (fravalgt 9. dec. 2026)** |
 | CVR via Erhvervsstyrelsen (system-til-system, Elasticsearch) | Kræver aftale | Gratis | | Udfases ifølge sekundær kilde ved udgangen af 2026 | Nej |
 | cvrapi.dk (privat) | Åben med kvote | Gratis/betalt | Privat vilkår | Svarede `QUOTA_EXCEEDED` fra vores IP | Nej |
 
@@ -65,6 +65,8 @@ Status pr. 6. december 2026. Hver kilde er testet med et rigtigt kald fra udvikl
 
 ## 3. Adresser og geografi
 
+> **Fravalgt 9. dec. 2026.** Adresseopslaget er fjernet fra serveren. Afsnittet står som dokumentation af undersøgelsen.
+
 **DAWA er lukket.** Dataforsyningen skrev 12.06.2026, at "DAWA lukker i sin helhed den 1. oktober 2026". `api.dataforsyningen.dk/adresser` og `/kommuner` svarer nu `401 Unauthorized`.
 
 **Afløseren er Bifrost** (https://bifrost.dataforsyningen.dk, dokumentation på docs.dataforsyningen.dk/bifrost, opdateret 1. dec. 2026):
@@ -91,6 +93,8 @@ Status pr. 6. december 2026. Hver kilde er testet med et rigtigt kald fra udvikl
 - OpenStreetMap Nominatim: ODbL-licens og en brugspolitik på højst 1 kald/s, som ikke passer til en offentlig hostet server.
 
 ## 4. CVR
+
+> **Fravalgt 9. dec. 2026.** Alle veje kræver registrering eller aftale.
 
 - **Datafordeleren, CVR GraphQL:** den officielle vej fremover. Kræver bruger oprettet med **MitID Erhverv** og API-nøgle eller OAuth i Datafordelerens portal.
 - **Erhvervsstyrelsens system-til-system-adgang (Elasticsearch):** kræver en aftale via cvrselvbetjening@erst.dk. Ifølge en sekundær kilde er den en legacy-løsning, der udfases ved udgangen af 2026. Ikke bekræftet officielt.

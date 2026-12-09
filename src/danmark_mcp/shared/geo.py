@@ -1,7 +1,6 @@
 """Koordinater og dansk tid uden eksterne afhængigheder.
 
-- Bifrost (Dataforsyningen) svarer i EPSG:25832 (UTM zone 32N, meter). DMI og brugere taler lat/lon
-  (WGS84). `utm32_to_wgs84` regner om med de almindelige Krüger-formler (fejl under 1 m i Danmark).
+- Afstande mellem lat/lon-punkter (WGS84) til at finde de nærmeste DMI-stationer.
 - DMI's observationer har tidsstempler i UTC. Dansk tid følger EU's sommertidsregel, som vi regner
   selv, så serveren ikke kræver tidszone-databasen (`tzdata`) på Windows.
 """
@@ -13,36 +12,6 @@ import re
 from datetime import UTC, date, datetime, timedelta
 
 # --- koordinater ----------------------------------------------------------------------------------
-
-_A = 6378137.0  # GRS80/WGS84 halvakse
-_F = 1 / 298.257222101
-_K0 = 0.9996
-_E0 = 500000.0
-_LON0 = math.radians(9.0)  # UTM zone 32
-
-
-def utm32_to_wgs84(easting: float, northing: float) -> tuple[float, float]:
-    """EPSG:25832 (easting, northing i meter) → (lat, lon) i grader."""
-    n = _F / (2 - _F)
-    a_hat = _A / (1 + n) * (1 + n**2 / 4 + n**4 / 64)
-    xi = northing / (_K0 * a_hat)
-    eta = (easting - _E0) / (_K0 * a_hat)
-    beta = [
-        n / 2 - 2 * n**2 / 3 + 37 * n**3 / 96,
-        n**2 / 48 + n**3 / 15,
-        17 * n**3 / 480,
-    ]
-    xi_p = xi - sum(b * math.sin(2 * (j + 1) * xi) * math.cosh(2 * (j + 1) * eta) for j, b in enumerate(beta))
-    eta_p = eta - sum(b * math.cos(2 * (j + 1) * xi) * math.sinh(2 * (j + 1) * eta) for j, b in enumerate(beta))
-    chi = math.asin(math.sin(xi_p) / math.cosh(eta_p))
-    delta = [
-        2 * n - 2 * n**2 / 3 - 2 * n**3,
-        7 * n**2 / 3 - 8 * n**3 / 5,
-        56 * n**3 / 15,
-    ]
-    lat = chi + sum(d * math.sin(2 * (j + 1) * chi) for j, d in enumerate(delta))
-    lon = _LON0 + math.atan2(math.sinh(eta_p), math.cos(xi_p))
-    return round(math.degrees(lat), 6), round(math.degrees(lon), 6)
 
 
 def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

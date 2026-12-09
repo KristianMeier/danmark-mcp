@@ -132,4 +132,5 @@ Målinger pr. opgave: korrekt svar (check-funktion mod facit hentet direkte fra 
 - **`lookup_address`** bruger Bifrost `/resolve` og registreres kun, når `DATAFORSYNINGEN_TOKEN` er sat. Svaret giver kommunekoden i begge former (DAGI 0101 og DST 101) og et konkret næste kald.
 - **`get_weather_observations`** har `aggregate="auto"`: pr. time op til 48 timer, ellers pr. døgn. Højst 92 dage; længere perioder henvises til `get_climate_data`.
 - **`get_climate_data`** tager ikke regioner (DMI har kun kommuner, land og stationer) og giver en fejl med forklaring.
-- **Kildelinjen for DMI og Dataforsyningen** har link til licensen og siger, når danmark-mcp har lagt værdier sammen, fordi deres CC BY-vilkår kræver det.
+- **Kildelinjen for DMI** har link til licensen og siger, når danmark-mcp har lagt værdier sammen, fordi deres CC BY-vilkår kræver det.
+- **Adresseopslag og CVR valgt fra (9. dec. 2026).** `lookup_address` blev bygget mod Bifrost, men fjernet igen, fordi Bifrost kræver konto og en nøgle, der udløber efter 14 dage, og fordi det ikke kunne testes mod det rigtige API. CVR kræver ansøgning hos Erhvervsstyrelsen. Serveren har nu 7 værktøjer. Får et værktøj en adresse, siger det, at modellen selv skal bruge kommunen.

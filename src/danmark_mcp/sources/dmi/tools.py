@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import calendar
 import re
-from collections.abc import Awaitable, Callable
 from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Any, Literal
 
@@ -27,9 +26,6 @@ from danmark_mcp.sources.dmi.client import DmiClient, Station
 from danmark_mcp.sources.dmi.params import CLIMATE_IDS, Param, param_overview, resolve_param
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=True)
-
-# Et sted → (lat, lon, beskrivelse). Leveres af geografi-kilden, hvis den er sat op (kræver token).
-Geocoder = Callable[[str], Awaitable[tuple[float, float, str] | None]]
 
 COUNTRY_WORDS = {"danmark", "hele landet", "landet", "dk", "denmark", "hele danmark"}
 RESOLUTIONS = {"day": "day", "dag": "day", "døgn": "day", "month": "month", "måned": "month", "year": "year", "år": "year"}
@@ -125,10 +121,9 @@ def _parse_local(text: str, *, end: bool) -> datetime:
 
 
 class DmiService:
-    def __init__(self, client: DmiClient | None = None, areas: AreaRegistry | None = None, geocoder: Geocoder | None = None) -> None:
+    def __init__(self, client: DmiClient | None = None, areas: AreaRegistry | None = None) -> None:
         self.client = client or DmiClient()
         self.areas = areas or registry()
-        self.geocoder = geocoder
 
     # -- fælles opslag --
 
@@ -151,18 +146,9 @@ class DmiService:
             kommune = self._kommune(near)
         if kommune and kommune.lat is not None and kommune.lon is not None:
             return kommune.lat, kommune.lon, f"{kommune.name} Kommune (midtpunkt)"
-        if self.geocoder:
-            found = await self.geocoder(near)
-            if found:
-                return found
-        hint = (
-            "Adresser kan ikke slås op, fordi geografi-kilden ikke er sat op (DATAFORSYNINGEN_TOKEN)."
-            if self.geocoder is None
-            else "Tjek stavningen, eller brug lookup_address først."
-        )
         raise ToolError(
             f"Kan ikke finde stedet '{near}'. Brug et kommunenavn ('Aarhus'), en kommunekode ('0751') eller "
-            f"koordinater ('56.15, 10.20'). {hint}"
+            "koordinater ('56.15, 10.20'). Serveren slår ikke adresser op: brug kommunen, adressen ligger i."
         )
 
     async def _station(self, station_id: str) -> Station:
@@ -351,7 +337,7 @@ class DmiService:
             )
         looks_like_address = bool(re.search(r"\d", a)) and bool(re.search(r"[a-zæøå]", a.lower()))
         hint = (
-            " Det ligner en adresse: find kommunen med lookup_address først."
+            " Det ligner en adresse. Serveren slår ikke adresser op: brug kommunen, adressen ligger i."
             if looks_like_address
             else f" Mente du: {', '.join(self.areas.suggestions(a, 3))}?" if self.areas.suggestions(a, 3) else ""
         )
@@ -456,7 +442,7 @@ def register(server: MCPServer, service: DmiService) -> None:
     async def find_weather_stations(
         near: Annotated[
             str,
-            Field(description="Kommunenavn eller -kode ('Aarhus', '0751'), koordinater ('55.68, 12.57') eller en adresse (kræver geografi-kilden)."),
+            Field(description="Kommunenavn eller -kode ('Aarhus', '0751') eller koordinater ('55.68, 12.57')."),
         ],
         parameter: Annotated[str | None, Field(description="Kun stationer, der måler dette, f.eks. 'nedbør', 'temperatur', 'vind' eller 'temp_dry'.")] = None,
         limit: Annotated[int, Field(ge=1, le=20, description="Antal stationer (1-20).")] = 5,
@@ -511,8 +497,8 @@ def register(server: MCPServer, service: DmiService) -> None:
 
         Brug det til spørgsmål om nedbør, temperatur, solskin, vind m.m. over dage, måneder eller
         år, f.eks. "hvor meget regnede det i juli 2025 i Aarhus?". Kommuneværdier dækker hele
-        kommunen, så du behøver ikke finde en station. Kender du kun en adresse, så find kommunen
-        med lookup_address først. Til de seneste timers målinger: get_weather_observations.
+        kommunen, så du behøver ikke finde en station. Kender du kun en adresse, så brug den
+        kommune, adressen ligger i. Til de seneste timers målinger: get_weather_observations.
 
         Eksempler:
         - get_climate_data('Aarhus', 'nedbør', start='2025-07') → juli 2025 i mm

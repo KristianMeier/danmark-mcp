@@ -1,4 +1,4 @@
-"""Koordinater, dansk tid og perioder (ren logik, ingen kald)."""
+"""Afstande, dansk tid og perioder (ren logik, ingen kald)."""
 
 from __future__ import annotations
 
@@ -7,14 +7,9 @@ from datetime import UTC, date, datetime
 import pytest
 
 from danmark_mcp.shared.errors import ToolError
-from danmark_mcp.shared.geo import distance_km, dk_midnight_utc, parse_latlon, to_dk, utm32_to_wgs84
+from danmark_mcp.shared.geo import distance_km, dk_midnight_utc, parse_latlon, to_dk
 from danmark_mcp.sources.dmi.params import resolve_param
 from danmark_mcp.sources.dmi.tools import parse_period
-
-
-def test_utm32_matches_dataforsyningens_example() -> None:
-    # Dataforsyningens dokumentation: (724434.93, 6175755.61) → lon 12.569578, lat 55.675627
-    assert utm32_to_wgs84(724434.93, 6175755.61) == (55.675627, 12.569578)
 
 
 def test_distance_copenhagen_aarhus() -> None:

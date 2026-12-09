@@ -56,10 +56,10 @@ async def test_climate_region_is_actionable_error(mcp_client: Client) -> None:
     assert "er en region" in text_of(result) and "kommune" in text_of(result)
 
 
-async def test_climate_address_points_to_lookup_address(mcp_client: Client) -> None:
+async def test_climate_address_asks_for_kommune(mcp_client: Client) -> None:
     result = await mcp_client.call_tool("get_climate_data", {"area": "Rådhuspladsen 1", "parameter": "nedbør", "start": "2025-07"})
     assert result.is_error
-    assert "lookup_address" in text_of(result)
+    assert "slår ikke adresser op" in text_of(result)
 
 
 async def test_climate_unknown_parameter_lists_options(mcp_client: Client) -> None:
@@ -92,10 +92,10 @@ async def test_find_stations_near_coordinates_skips_snow_posts(mcp_client: Clien
     assert "| sne |" not in text
 
 
-async def test_find_stations_address_without_geo_source(mcp_client: Client) -> None:
+async def test_find_stations_address_asks_for_kommune(mcp_client: Client) -> None:
     result = await mcp_client.call_tool("find_weather_stations", {"near": "Rådhuspladsen 1, København"})
     assert result.is_error
-    assert "DATAFORSYNINGEN_TOKEN" in text_of(result)
+    assert "slår ikke adresser op" in text_of(result)
 
 
 # --- get_weather_observations ---------------------------------------------------------------------
