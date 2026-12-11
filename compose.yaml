@@ -1,0 +1,21 @@
+# Hele projektet på din egen computer:
+#   docker compose up --build -d     start (byg først, hvis noget er ændret)
+#   docker compose logs -f server    se, hvad serveren laver
+#   docker compose down              stop
+name: danmark-mcp
+
+services:
+  # MCP-serveren: modtager opslag og henter tal hos Danmarks Statistik og DMI
+  server:
+    build: .
+    image: danmark-mcp
+    ports:
+      - "127.0.0.1:8000:8000" # 127.0.0.1 = kun denne computer kan nå den
+    environment:
+      ALLOWED_HOSTS: localhost,127.0.0.1
+    volumes:
+      - cache:/data/cache # gemte svar overlever, at containeren stoppes
+    restart: unless-stopped
+
+volumes:
+  cache:

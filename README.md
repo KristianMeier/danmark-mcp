@@ -10,6 +10,34 @@ En MCP-server, der giver AI-agenter adgang til danske offentlige data (Danmarks 
 
 Kræver [uv](https://docs.astral.sh/uv/). Ingen nøgler eller konti er nødvendige.
 
+### Med Docker (anbefalet)
+
+Kræver kun [Docker](https://www.docker.com/).
+
+```powershell
+git clone https://github.com/KristianMeier/danmark-mcp
+cd danmark-mcp
+docker compose up --build -d
+```
+
+Serveren svarer nu på `http://localhost:8000/mcp`, og `http://localhost:8000/health` viser, om den kører. Den kan kun nås fra din egen computer. Stop den med `docker compose down`.
+
+Claude Desktop (`claude_desktop_config.json`) bruger serveren i den kørende container:
+
+```json
+{
+  "mcpServers": {
+    "danmark": { "command": "docker", "args": ["exec", "-i", "danmark-mcp-server-1", "danmark-mcp"] }
+  }
+}
+```
+
+Claude Code:
+
+```powershell
+claude mcp add --transport http danmark http://localhost:8000/mcp
+```
+
 ### Installation med uvx (når pakken er på PyPI)
 
 Claude Desktop (`claude_desktop_config.json`) og andre MCP-klienter:

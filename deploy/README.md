@@ -38,7 +38,7 @@ Cachens levetid følger kilden: Statistikbankens metadata 24 timer og data 6 tim
 
 ## Hosting
 
-**Afprøvet 9. dec. 2026:** HTTP-serveren er kørt lokalt med `danmark-mcp --transport streamable-http`: health, initialize, et rigtigt `get_data`-kald, cache-hits pr. kilde i `/metrics` og JSON-logs virker. Rate limiting, Redis-cachen (mod en falsk Redis) og health er dækket af `tests/test_hosting.py`. Docker-imaget og docker-compose er **ikke** bygget endnu, fordi Docker Desktops Linux-motor fejlede på maskinen; kør `docker build` som det første, før du deployer.
+**Afprøvet 9. dec. 2026:** HTTP-serveren er kørt lokalt med `danmark-mcp --transport streamable-http`: health, initialize, et rigtigt `get_data`-kald, cache-hits pr. kilde i `/metrics` og JSON-logs virker. Rate limiting, Redis-cachen (mod en falsk Redis) og health er dækket af `tests/test_hosting.py`. Docker-imaget er bygget og kørt med `compose.yaml` i roden 12. dec. 2026, både over HTTP og via `docker exec`. `deploy/docker-compose.yml` (med Redis) er ikke kørt endnu.
 
 Projektet er ikke deployet. Fly.io og Render kan begge bygge direkte fra `Dockerfile`:
 
