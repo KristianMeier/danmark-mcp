@@ -1,7 +1,7 @@
 # Hele projektet på din egen computer:
 #   docker compose up --build -d     start (byg først, hvis noget er ændret)
 #   docker compose logs -f server    se, hvad serveren laver
-#   docker compose down              stop
+#   docker compose down              stop (databasen og cachen bliver gemt)
 name: danmark-mcp
 
 services:
@@ -13,9 +13,34 @@ services:
       - "127.0.0.1:8000:8000" # 127.0.0.1 = kun denne computer kan nå den
     environment:
       ALLOWED_HOSTS: localhost,127.0.0.1
+      # "db" er navnet på containeren nedenfor. Docker oversætter det til dens adresse.
+      DATABASE_URL: postgresql://danmark:${POSTGRES_PASSWORD:-kun-lokalt}@db:5432/danmark
     volumes:
       - cache:/data/cache # gemte svar overlever, at containeren stoppes
+    depends_on:
+      db:
+        condition: service_healthy # vent, til databasen er klar
+    restart: unless-stopped
+
+  # Databasen: husker hvert opslag i tabellen "opslag" (se db/init.sql)
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: danmark
+      POSTGRES_DB: danmark
+      # Databasen har ingen åben port, så kun containerne her kan nå den.
+      # Sæt POSTGRES_PASSWORD i .env, før den første start, hvis du vil have din egen adgangskode.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kun-lokalt}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U danmark -d danmark"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
     restart: unless-stopped
 
 volumes:
   cache:
+  db:

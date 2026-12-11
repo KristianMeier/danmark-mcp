@@ -38,6 +38,16 @@ Claude Code:
 claude mcp add --transport http danmark http://localhost:8000/mcp
 ```
 
+### Historik i PostgreSQL
+
+`compose.yaml` starter også en database, som gemmer hvert værktøjskald i tabellen `opslag` ([`db/init.sql`](db/init.sql)): tidspunkt, kanal (`http` eller `stdio`), værktøj, parametre, status, svar og varighed. Se de seneste opslag:
+
+```powershell
+docker compose exec db psql -U danmark -d danmark -c "SELECT id, vaerktoej, parametre, status, varighed_ms FROM opslag ORDER BY id DESC LIMIT 10"
+```
+
+Databasen kan kun nås fra de andre containere. Er den nede, svarer serveren stadig, men op til 2 sekunder langsommere, og opslaget bliver ikke gemt. `docker compose down` beholder historikken; `docker compose down -v` sletter den. Uden Docker er historikken slået fra, medmindre `DATABASE_URL` er sat, og pakken er installeret med `danmark-mcp[history]`.
+
 ### Installation med uvx (når pakken er på PyPI)
 
 Claude Desktop (`claude_desktop_config.json`) og andre MCP-klienter:
@@ -128,7 +138,7 @@ Med `--transport streamable-http` kører serveren stateless og svarer på `POST 
 
 **Forbehold:** én kørsel pr. design og én model. Agenterne løste 4-6 opgaver hver og kunne genbruge, hvad de havde lært i en tidligere opgave i samme pakke; pakkerne var ens på tværs af designs. Svarene kom fra de rigtige API'er med cache. Rådata ligger i [`eval/runs/`](eval/runs/) og den rettede opgørelse i [`eval/resultater.json`](eval/resultater.json).
 
-**Tests:** 76 består. Alle tests afspiller optagede API-svar og kalder ingen rigtige API'er.
+**Tests:** 88 består. Alle tests afspiller optagede API-svar og kalder ingen rigtige API'er.
 
 ## Værktøjer
 

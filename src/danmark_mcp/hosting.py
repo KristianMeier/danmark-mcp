@@ -8,6 +8,7 @@ Endpoints:
 - `GET /metrics`: Prometheus-tekst: kald pr. værktøj, fejl, latency, cache-hits og rate limit-afvisninger
 
 Miljøvariabler:
+- `DATABASE_URL`: gem hvert værktøjskald i PostgreSQL (ellers ingen historik)
 - `REDIS_URL`: delt cache i Redis (ellers disk-cache i `DANMARK_MCP_CACHE_DIR`)
 - `RATE_LIMIT_PER_MINUTE` (standard 60) og `RATE_LIMIT_BURST` (standard 20) pr. klient-IP
 - `TRUST_PROXY=1`: brug første IP i `X-Forwarded-For` (kun bag en proxy, du stoler på)
@@ -33,6 +34,7 @@ from starlette.responses import JSONResponse, PlainTextResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from danmark_mcp import __version__
+from danmark_mcp.history import history_middleware
 from danmark_mcp.shared.cache import Cache, DiskCache, default_cache_dir, source_of_key
 from danmark_mcp.shared.redis_cache import RedisCache
 
@@ -201,7 +203,7 @@ def build_app(host: str = "0.0.0.0"):  # noqa: ANN201 (Starlette-app)
 
     metrics = Metrics()
     cache, cache_kind = make_cache(metrics)
-    server = create_server(cache=cache, middleware=[ObservabilityMiddleware(metrics)])
+    server = create_server(cache=cache, middleware=[ObservabilityMiddleware(metrics), *history_middleware("http")])
 
     @server.custom_route("/health", methods=["GET"], include_in_schema=False)
     async def health(request: Request) -> JSONResponse:
