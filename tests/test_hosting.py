@@ -141,3 +141,17 @@ def test_redis_down_is_a_miss() -> None:
     assert not cache.ping()
     assert cache.get("k") is None
     cache.set("k", 1, 10)  # må ikke kaste
+
+
+def test_web_api_and_allowed_hosts(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:  # noqa: ANN001
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("DANMARK_MCP_CACHE_DIR", str(tmp_path))
+    monkeypatch.setenv("ALLOWED_HOSTS", "localhost")
+    with TestClient(build_app(), base_url="http://localhost:8770") as client:
+        kommuner = client.get("/api/kommuner").json()
+        assert len(kommuner) == 98 and "Aarhus" in kommuner and "Christiansø" not in kommuner
+        assert client.get("/api/opslag").status_code == 503  # ingen database
+        # Hjemmesiden på localhost må kalde /mcp; andre sider må ikke
+        assert client.post("/mcp", json=INIT, headers=HEADERS | {"Origin": "http://localhost:8770"}).status_code == 200
+        assert client.post("/mcp", json=INIT, headers=HEADERS | {"Origin": "https://ond.example"}).status_code == 403
+        assert client.get("/api/kommuner", headers={"Host": "ond.example"}).status_code == 400

@@ -17,6 +17,7 @@ from typing import Any
 
 import httpx
 
+from danmark_mcp.shared import trace
 from danmark_mcp.shared.cache import Cache, MemoryCache, make_key
 from danmark_mcp.shared.errors import ToolError, source_unavailable
 from danmark_mcp.shared.http import RateLimiter, make_http_client, request_with_retry
@@ -61,11 +62,14 @@ class DmiClient:
 
     async def _get(self, path: str, params: dict[str, str], ttl: float) -> dict[str, Any]:
         key = make_key("dmi", path, params)
+        what = path.split("/")[0]
         cached = self.cache.get(key)
         if cached is not None:
+            trace.record(SOURCE_NAME, what, cached=True)
             return cached
         try:
-            response = await request_with_retry(self.http, self.limiter, "GET", self.base_url + path, params=params)
+            with trace.fetching(SOURCE_NAME, what):
+                response = await request_with_retry(self.http, self.limiter, "GET", self.base_url + path, params=params)
         except httpx.TimeoutException:
             raise source_unavailable(SOURCE_NAME, "timeout") from None
         except httpx.TransportError as e:

@@ -9,7 +9,8 @@ from mcp import Client
 from mcp.server.mcpserver import MCPServer
 
 from danmark_mcp import history
-from danmark_mcp.history import HistoryMiddleware, Lookup, history_middleware
+from danmark_mcp.history import HistoryMiddleware, Lookup, history_middleware, make_history
+from danmark_mcp.shared import trace
 
 pytestmark = pytest.mark.anyio
 
@@ -25,6 +26,9 @@ class FakeStore:
             raise self.error
         self.saved.append(lookup)
 
+    async def latest(self, limit: int) -> list[dict]:
+        return []
+
 
 def make_server(store: FakeStore) -> MCPServer:
     server = MCPServer(name="test", middleware=[HistoryMiddleware(store, "http")])
@@ -33,6 +37,7 @@ def make_server(store: FakeStore) -> MCPServer:
     def dobbelt(tal: int) -> str:
         if tal < 0:
             raise ValueError("kun positive tal")
+        trace.record("Danmarks Statistik", "data FOLK1A", cached=True)
         return f"svar: {tal * 2}"
 
     return server
@@ -46,6 +51,7 @@ async def test_saves_successful_call() -> None:
     [row] = store.saved
     assert (row.channel, row.tool, row.arguments, row.ok, row.answer) == ("http", "dobbelt", {"tal": 21}, True, "svar: 42")
     assert row.ms >= 0
+    assert row.sources == [{"kilde": "Danmarks Statistik", "hvad": "data FOLK1A", "fra_cache": True, "ms": 0}]
 
 
 async def test_saves_failed_call() -> None:
@@ -67,6 +73,6 @@ async def test_broken_database_does_not_break_lookup(store: FakeStore, monkeypat
 
 async def test_off_without_database_url(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("DATABASE_URL", raising=False)
-    assert history_middleware("stdio") == []
+    assert make_history() is None and history_middleware(None, "stdio") == []
     monkeypatch.setenv("DATABASE_URL", "postgresql://x@localhost/x")
-    assert len(history_middleware("stdio")) == 1
+    assert len(history_middleware(make_history(), "stdio")) == 1

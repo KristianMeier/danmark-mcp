@@ -5,6 +5,7 @@
 Endpoints:
 - `POST /mcp`: MCP (streamable HTTP, stateless, så flere instanser kan stå bag en load balancer)
 - `GET /health`: 200 med status og cache-type (til load balancer og Docker HEALTHCHECK)
+- `GET /api/...`: det, hjemmesiden i `web/` bruger (se `web_api.py`)
 - `GET /metrics`: Prometheus-tekst: kald pr. værktøj, fejl, latency, cache-hits og rate limit-afvisninger
 
 Miljøvariabler:
@@ -29,12 +30,13 @@ from typing import Any
 from mcp.server.context import CallNext, HandlerResult, ServerMiddleware, ServerRequestContext
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import CallToolResult
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from danmark_mcp import __version__
-from danmark_mcp.history import history_middleware
+from danmark_mcp.history import history_middleware, make_history
 from danmark_mcp.shared.cache import Cache, DiskCache, default_cache_dir, source_of_key
 from danmark_mcp.shared.redis_cache import RedisCache
 
@@ -199,11 +201,13 @@ def make_cache(metrics: Metrics) -> tuple[Cache, str]:
 
 
 def build_app(host: str = "0.0.0.0"):  # noqa: ANN201 (Starlette-app)
+    from danmark_mcp import web_api
     from danmark_mcp.server import create_server
 
     metrics = Metrics()
     cache, cache_kind = make_cache(metrics)
-    server = create_server(cache=cache, middleware=[ObservabilityMiddleware(metrics), *history_middleware("http")])
+    history = make_history()
+    server = create_server(cache=cache, middleware=[ObservabilityMiddleware(metrics), *history_middleware(history, "http")])
 
     @server.custom_route("/health", methods=["GET"], include_in_schema=False)
     async def health(request: Request) -> JSONResponse:
@@ -213,9 +217,15 @@ def build_app(host: str = "0.0.0.0"):  # noqa: ANN201 (Starlette-app)
     async def metrics_endpoint(request: Request) -> PlainTextResponse:
         return PlainTextResponse(metrics.render(), media_type="text/plain; version=0.0.4")
 
+    web_api.register(server, history)
+
     allowed = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip()]
     security = (
-        TransportSecuritySettings(enable_dns_rebinding_protection=True, allowed_hosts=allowed + [f"{h}:*" for h in allowed])
+        TransportSecuritySettings(
+            enable_dns_rebinding_protection=True,
+            allowed_hosts=allowed + [f"{h}:*" for h in allowed],
+            allowed_origins=[f"{scheme}://{h}{port}" for h in allowed for scheme in ("http", "https") for port in ("", ":*")],
+        )
         if allowed
         else None
     )
@@ -227,6 +237,8 @@ def build_app(host: str = "0.0.0.0"):  # noqa: ANN201 (Starlette-app)
         burst=int(os.environ.get("RATE_LIMIT_BURST", 20)),
         trust_proxy=os.environ.get("TRUST_PROXY", "") in {"1", "true", "yes"},
     )
+    if allowed:  # MCP-SDK'et tjekker kun /mcp; her beskyttes også /api og /metrics
+        app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed)
     return app
 
 

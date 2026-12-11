@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>danmark-mcp: følg et spørgsmål</title>
+  <meta name="description" content="Se trin for trin, hvordan Claude slår tal op hos Danmarks Statistik og DMI.">
+  <link rel="icon" href="ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header class="intro">
+    <p class="navn">danmark-mcp</p>
+    <h1>Følg et spørgsmål til Danmarks Statistik og hjem igen</h1>
+    <p class="manchet">Claude kan ikke huske friske tal og kan komme til at gætte. Dette projekt giver Claude syv værktøjer til at slå op hos Danmarks Statistik og DMI. Vælg et spørgsmål, og se, hvad der sker undervejs.</p>
+  </header>
+
+  <main>
+    <section aria-label="Prøv et opslag">
+      <form id="form" class="spoerg">
+        <span class="saetning">
+          <select id="emne" aria-label="Spørgsmål"></select>
+          <span class="sammen"><select id="kommune" aria-label="Kommune"></select> Kommune?</span>
+        </span>
+        <button id="send" type="submit">Send spørgsmålet</button>
+      </form>
+
+      <figure class="kort">
+        <svg id="kort" viewBox="0 20 680 226" role="img" aria-labelledby="kort-titel">
+          <title id="kort-titel">Spørgsmålet går fra dig til Claude, serveren og kilden. Svaret går samme vej tilbage. Serveren gemmer opslaget i databasen.</title>
+          <path id="genvej" class="genvej" d="M430 92 C492 92 492 140 430 140"/>
+          <path id="sidespor" class="sidespor" d="M430 140 V222"/>
+          <path id="ud" class="linje ud" d="M70 92 H610"/>
+          <path id="vend" class="linje vend" d="M610 92 C652 92 652 140 610 140"/>
+          <path id="hjem" class="linje hjem" d="M610 140 H70"/>
+          <g class="stop" data-stop="dig"><rect x="57" y="76" width="26" height="80" rx="13"/><text x="70" y="56">Dig</text></g>
+          <g class="stop" data-stop="claude"><rect x="237" y="76" width="26" height="80" rx="13"/><text x="250" y="56">Claude</text></g>
+          <g class="stop" data-stop="server"><rect x="417" y="76" width="26" height="80" rx="13"/><text x="430" y="56">Serveren</text></g>
+          <g class="stop" data-stop="kilde"><rect x="597" y="76" width="26" height="80" rx="13"/><text x="610" y="56"><tspan id="kilde-1" x="610" y="36">Danmarks</tspan><tspan id="kilde-2" x="610" y="56">Statistik</tspan></text></g>
+          <g class="stop" data-stop="db"><circle cx="430" cy="228" r="13"/><text class="til-hoejre" x="453" y="233">Databasen</text></g>
+          <text class="lille" x="487" y="121">genvej</text>
+          <circle id="tog" class="tog" r="9" cx="70" cy="92"/>
+        </svg>
+        <figcaption>
+          <span class="noegle noegle-ud">Spørgsmålet på vej ud</span>
+          <span class="noegle noegle-hjem">Svaret på vej hjem</span>
+        </figcaption>
+      </figure>
+      <p id="besked" class="besked" role="status"></p>
+    </section>
+
+    <section class="trin" aria-labelledby="trin-titel">
+      <div class="trin-hoved">
+        <h2 id="trin-titel">Det sker der på turen</h2>
+        <p>Til venstre står, hvad hvert trin gør. Til højre ser du dit eget opslag.</p>
+      </div>
+      <ol id="trin">
+        <li data-trin="dig">
+          <div class="forklaring"><h3>Du stiller et spørgsmål</h3><p>Du skriver almindeligt dansk og behøver ikke vide, hvor tallet findes.</p></div>
+          <div class="live"></div>
+        </li>
+        <li data-trin="claude">
+          <div class="forklaring"><h3>Claude vælger et værktøj</h3><p>Claude læser, hvad de syv værktøjer kan, vælger ét og udfylder felterne. På denne side er valget gjort på forhånd, så det er gratis at prøve.</p></div>
+          <div class="live"></div>
+        </li>
+        <li data-trin="server">
+          <div class="forklaring"><h3>Serveren tjekker og oversætter</h3><p>Statistikbanken forstår ikke navnet Aarhus, kun koden 751. Serveren oversætter og siger fra, hvis noget ikke findes.</p></div>
+          <div class="live"></div>
+        </li>
+        <li data-trin="kilde">
+          <div class="forklaring"><h3>Kilden finder tallet</h3><p>Har serveren hentet det samme for nylig, bruger den sin egen kopi og tager genvejen. Sådan en kopi ligger i en cache.</p></div>
+          <div class="live"></div>
+        </li>
+        <li data-trin="db">
+          <div class="forklaring"><h3>Databasen husker opslaget</h3><p>Serveren skriver en række i tabellen <code>opslag</code>. Det er den, historikken længere nede viser.</p></div>
+          <div class="live"></div>
+        </li>
+        <li data-trin="svar">
+          <div class="forklaring"><h3>Svaret kommer hjem</h3><p>Claude får en kort tekst med tal, enhed og kilde og skriver sit svar ud fra den.</p></div>
+          <div class="live"></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="historik" aria-labelledby="historik-titel">
+      <h2 id="historik-titel">Historik fra databasen</h2>
+      <p>Spørg om et dansk tal i Claude-appen, så dukker opslaget op her efter få sekunder.</p>
+      <div class="tabel-ramme" tabindex="0" role="region" aria-labelledby="historik-titel">
+        <table>
+          <thead><tr><th scope="col">Nr.</th><th scope="col">Tidspunkt</th><th scope="col">Kom fra</th><th scope="col">Værktøj</th><th scope="col">Spurgte om</th><th scope="col">Tal fra</th><th scope="col" class="tal">Tid</th></tr></thead>
+          <tbody id="raekker"></tbody>
+        </table>
+      </div>
+      <p id="historik-besked" class="besked"></p>
+    </section>
+
+    <section class="dele" aria-labelledby="dele-titel">
+      <h2 id="dele-titel">Tre containere, ét projekt</h2>
+      <p>En container er et program pakket sammen med alt, det skal bruge. Docker starter alle tre ud fra filen <code>compose.yaml</code>.</p>
+      <dl>
+        <div><dt>web <span id="status-web" class="status" data-ok="true">kører</span></dt><dd>Viser denne side og sender dine klik videre til serveren.</dd><dd class="fil">Koden ligger i <code>web/public</code></dd></div>
+        <div><dt>server <span id="status-server" class="status">tjekker</span></dt><dd>Selve projektet. Tager imod opslag fra Claude og fra siden her og henter tallene.</dd><dd class="fil">Koden ligger i <code>src/danmark_mcp</code></dd></div>
+        <div><dt>db <span id="status-db" class="status">tjekker</span></dt><dd>PostgreSQL-databasen. Kun serveren kan nå den.</dd><dd class="fil">Tabellen er beskrevet i <code>db</code></dd></div>
+      </dl>
+    </section>
+
+    <section class="ord" aria-labelledby="ord-titel">
+      <h2 id="ord-titel">Ord, du møder i koden</h2>
+      <dl>
+        <div><dt>MCP</dt><dd>Model Context Protocol. En fælles måde for AI-programmer at bruge værktøjer på, ligesom USB er et fælles stik.</dd></div>
+        <div><dt>API</dt><dd>En dør ind til et system, lavet til programmer i stedet for mennesker. Danmarks Statistik og DMI har hver sit.</dd></div>
+        <div><dt>JSON</dt><dd>Et tekstformat med navne og værdier. Beskeden i trin 2 er JSON.</dd></div>
+        <div><dt>SQL</dt><dd>Sproget, man spørger en database med. Historikken ovenfor hentes med én SQL-sætning.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Tal fra Danmarks Statistik (Statistikbanken) og DMI Open Data, begge under CC BY 4.0. Projektet er ikke lavet af eller for dem.</p>
+  </footer>
+</body>
+</html>

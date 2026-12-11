@@ -20,7 +20,9 @@ cd danmark-mcp
 docker compose up --build -d
 ```
 
-Serveren svarer nu på `http://localhost:8000/mcp`, og `http://localhost:8000/health` viser, om den kører. Den kan kun nås fra din egen computer. Stop den med `docker compose down`.
+Åbn **http://localhost:8770** for at se projektet i brug: hjemmesiden følger et spørgsmål trin for trin fra Claude til kilden og hjem igen og viser historikken.
+
+Serveren svarer på `http://localhost:8000/mcp`, og `http://localhost:8000/health` viser, om den kører. Alt kan kun nås fra din egen computer. Stop det hele med `docker compose down`.
 
 Claude Desktop (`claude_desktop_config.json`) bruger serveren i den kørende container:
 
@@ -38,9 +40,13 @@ Claude Code:
 claude mcp add --transport http danmark http://localhost:8000/mcp
 ```
 
+### Hjemmesiden
+
+Tre filer uden byggetrin i [`web/public/`](web/public/): `index.html`, `style.css` og `app.js`. Ret en fil, og genindlæs siden. Siden kalder `/mcp` ligesom Claude og læser historikken fra `/api/opslag`. Valget af værktøj er lagt fast på forhånd, så siden bruger ingen sprogmodel og kræver ingen nøgle. nginx viser filerne og sender kaldene videre til serveren ([`web/nginx.conf`](web/nginx.conf)).
+
 ### Historik i PostgreSQL
 
-`compose.yaml` starter også en database, som gemmer hvert værktøjskald i tabellen `opslag` ([`db/init.sql`](db/init.sql)): tidspunkt, kanal (`http` eller `stdio`), værktøj, parametre, status, svar og varighed. Se de seneste opslag:
+`compose.yaml` starter også en database, som gemmer hvert værktøjskald i tabellen `opslag` (se [`db/`](db/)): tidspunkt, kanal (`http` eller `stdio`), værktøj, parametre, status, svar, varighed og hvilke kilder serveren spurgte. Se de seneste opslag:
 
 ```powershell
 docker compose exec db psql -U danmark -d danmark -c "SELECT id, vaerktoej, parametre, status, varighed_ms FROM opslag ORDER BY id DESC LIMIT 10"
@@ -138,7 +144,7 @@ Med `--transport streamable-http` kører serveren stateless og svarer på `POST 
 
 **Forbehold:** én kørsel pr. design og én model. Agenterne løste 4-6 opgaver hver og kunne genbruge, hvad de havde lært i en tidligere opgave i samme pakke; pakkerne var ens på tværs af designs. Svarene kom fra de rigtige API'er med cache. Rådata ligger i [`eval/runs/`](eval/runs/) og den rettede opgørelse i [`eval/resultater.json`](eval/resultater.json).
 
-**Tests:** 88 består. Alle tests afspiller optagede API-svar og kalder ingen rigtige API'er.
+**Tests:** 89 består. Alle tests afspiller optagede API-svar og kalder ingen rigtige API'er.
 
 ## Værktøjer
 

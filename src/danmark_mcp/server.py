@@ -11,7 +11,7 @@ from mcp.server.context import ServerMiddleware
 from mcp.server.mcpserver import MCPServer
 
 from danmark_mcp import __version__, prompts, resources
-from danmark_mcp.history import history_middleware
+from danmark_mcp.history import history_middleware, make_history
 from danmark_mcp.shared.cache import Cache, default_cache
 from danmark_mcp.shared.config import load_dotenv
 from danmark_mcp.sources.dmi.client import DmiClient
@@ -66,7 +66,7 @@ def main() -> None:
     load_dotenv()
 
     if args.transport == "stdio":
-        create_server(middleware=history_middleware("stdio")).run("stdio")
+        create_server(middleware=history_middleware(make_history(), "stdio")).run("stdio")
     else:
         from danmark_mcp.hosting import run_http
 

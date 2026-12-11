@@ -5,6 +5,18 @@
 name: danmark-mcp
 
 services:
+  # Hjemmesiden: http://localhost:8770
+  web:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8770:80"
+    volumes: # filerne læses direkte fra mappen: ret en fil, og genindlæs siden
+      - ./web/public:/usr/share/nginx/html:ro
+      - ./web/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - server
+    restart: unless-stopped
+
   # MCP-serveren: modtager opslag og henter tal hos Danmarks Statistik og DMI
   server:
     build: .
@@ -22,7 +34,7 @@ services:
         condition: service_healthy # vent, til databasen er klar
     restart: unless-stopped
 
-  # Databasen: husker hvert opslag i tabellen "opslag" (se db/init.sql)
+  # Databasen: husker hvert opslag i tabellen "opslag" (se db/)
   db:
     image: postgres:17-alpine
     environment:
@@ -33,7 +45,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kun-lokalt}
     volumes:
       - db:/var/lib/postgresql/data
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./db:/docker-entrypoint-initdb.d:ro # tabellerne, oprettes ved første start
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U danmark -d danmark"]
       interval: 5s
