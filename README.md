@@ -4,6 +4,8 @@
 
 En MCP-server, der giver AI-agenter adgang til danske offentlige data (Danmarks Statistik og DMI) og svarer med kompakte tabeller med enhed og kildeangivelse.
 
+> **Næste trin og start på en ny computer:** se [HANDOVER.md](HANDOVER.md).
+>
 > **Status:** fase 1–6 er færdige, og pakken er klar til PyPI og MCP-registret, men ikke udgivet endnu. Statistikbanken og DMI virker uden nøgler. Adresseopslag og CVR er valgt fra, fordi begge kræver registrering (se "Hvad gik galt"). Design og kilder: [docs/datakilder.md](docs/datakilder.md) og [docs/vaerktoejsdesign.md](docs/vaerktoejsdesign.md).
 
 ## Quickstart
