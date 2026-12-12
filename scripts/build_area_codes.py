@@ -3,7 +3,7 @@
 Navne og koder kommer fra Statistikbanken (variablen OMRÅDE). Kommunernes punkt (lat/lon) kommer
 fra DMI's kommuneværdier, hvor hver kommune har ét repræsentativt punkt.
 
-Kør: uv run python scripts/build_area_codes.py
+Kør: docker compose run --rm test python scripts/build_area_codes.py
 Listen er en snapshot, så find_area_code virker uden netværk og i tests.
 """
 

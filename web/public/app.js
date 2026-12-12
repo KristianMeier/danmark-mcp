@@ -75,7 +75,7 @@ function parametreTekst(p) {
 function talFra(r) {
   if (r.status === "fejl") return "Intet svar";
   if (r.kildekald.length) return r.kildekald.every((k) => k.fra_cache) ? "Cachen" : "Kilden";
-  return r.vaerktoej === "find_area_code" ? "Serveren selv" : "Ikke noteret"; // rækker fra før db/002
+  return r.vaerktoej === "find_area_code" ? "Serveren selv" : "Ikke noteret";
 }
 
 const KALD = { tableinfo: "Beskrivelsen af tabellen", data: "Tallene fra", subjects: "Listen over tabeller", climateData: "Klimadata", metObs: "Vejrmålinger" };
@@ -245,7 +245,7 @@ async function opdaterHistorik(fremhaev) {
     $("#historik-besked").textContent = raekker.length ? "" : "Her er tomt endnu. Send et spørgsmål øverst på siden.";
   } catch (e) {
     saetStatus("db", false);
-    $("#historik-besked").textContent = `${e.message} Tjek med: docker compose ps`;
+    $("#historik-besked").textContent = `${e.message} Tjek med: docker compose logs server`;
     return;
   }
   const nyeste = raekker[0]?.id ?? null;

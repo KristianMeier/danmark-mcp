@@ -9,7 +9,7 @@ Endpoints:
 - `GET /metrics`: Prometheus-tekst: kald pr. værktøj, fejl, latency, cache-hits og rate limit-afvisninger
 
 Miljøvariabler:
-- `DATABASE_URL`: gem hvert værktøjskald i PostgreSQL (ellers ingen historik)
+- `DANMARK_MCP_HISTORY`: gem hvert værktøjskald i denne SQLite-fil (ellers ingen historik)
 - `REDIS_URL`: delt cache i Redis (ellers disk-cache i `DANMARK_MCP_CACHE_DIR`)
 - `RATE_LIMIT_PER_MINUTE` (standard 60) og `RATE_LIMIT_BURST` (standard 20) pr. klient-IP
 - `TRUST_PROXY=1`: brug første IP i `X-Forwarded-For` (kun bag en proxy, du stoler på)

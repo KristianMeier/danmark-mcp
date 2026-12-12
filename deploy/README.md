@@ -28,6 +28,7 @@ Logs er én JSON-linje pr. MCP-kald på stdout, f.eks.
 
 | Variabel | Standard | Betydning |
 |---|---|---|
+| `DANMARK_MCP_HISTORY` | (ingen) | Gem hvert værktøjskald i denne SQLite-fil. Kun til én instans |
 | `REDIS_URL` | (ingen) | `redis://[:adgangskode@]vært:6379/0`. Uden den bruges disk-cache i `/data/cache` |
 | `RATE_LIMIT_PER_MINUTE` | 60 | Kald pr. minut pr. klient-IP på `/mcp` |
 | `RATE_LIMIT_BURST` | 20 | Hvor mange kald en klient må lave i træk |

@@ -144,7 +144,7 @@ def test_redis_down_is_a_miss() -> None:
 
 
 def test_web_api_and_allowed_hosts(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:  # noqa: ANN001
-    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("DANMARK_MCP_HISTORY", raising=False)
     monkeypatch.setenv("DANMARK_MCP_CACHE_DIR", str(tmp_path))
     monkeypatch.setenv("ALLOWED_HOSTS", "localhost")
     with TestClient(build_app(), base_url="http://localhost:8770") as client:

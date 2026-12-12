@@ -1,7 +1,7 @@
 """Minimal VCR for httpx: optag rigtige API-svar én gang, afspil dem i tests.
 
 - Standard: kun afspilning. Et kald, der ikke er optaget, fejler med en besked om at optage.
-- `VCR_RECORD=1 uv run pytest`: kald, der mangler, sendes til det rigtige API og gemmes.
+- `docker compose run --rm -e VCR_RECORD=1 test`: kald, der mangler, sendes til det rigtige API og gemmes.
 
 Kald matches på metode, URL og JSON-body (normaliseret), så rækkefølgen er ligegyldig.
 Store svar kan beskæres ved optagelse med en `transform`, f.eks. emnetræet.
@@ -68,7 +68,7 @@ class _CassetteTransport(httpx.AsyncBaseTransport):
         if hit is None:
             if not self.cassette.record:
                 raise AssertionError(
-                    f"Kaldet er ikke optaget: {key[:200]}. Optag det med: VCR_RECORD=1 uv run pytest"
+                    f"Kaldet er ikke optaget: {key[:200]}. Optag det med: docker compose run --rm -e VCR_RECORD=1 test"
                 )
             if self._real is None:
                 self._real = httpx.AsyncHTTPTransport()

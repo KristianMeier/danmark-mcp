@@ -4,7 +4,7 @@ Hvert facit er en liste af "pladser". Hver plads er en liste af accepterede tal 
 når to tabeller giver lidt forskellige tal for det samme. Et svar er korrekt, når hver plads har et tal
 i svaret inden for tolerancen. Opgaver, hvor data ikke findes, har `ingen_data: true`.
 
-    uv run python eval/build_facit.py eval/facit.json
+    docker compose run --rm test python eval/build_facit.py eval/facit.json
 """
 
 from __future__ import annotations

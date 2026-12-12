@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+from pathlib import Path
 
 import pytest
 from mcp import Client
 from mcp.server.mcpserver import MCPServer
 
 from danmark_mcp import history
-from danmark_mcp.history import HistoryMiddleware, Lookup, history_middleware, make_history
+from danmark_mcp.history import HistoryMiddleware, Lookup, SqliteHistory, history_middleware, make_history
 from danmark_mcp.shared import trace
 
 pytestmark = pytest.mark.anyio
@@ -71,8 +72,33 @@ async def test_broken_database_does_not_break_lookup(store: FakeStore, monkeypat
     assert not result.is_error and result.content[0].text == "svar: 4"
 
 
-async def test_off_without_database_url(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("DATABASE_URL", raising=False)
+async def test_off_without_path(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.delenv("DANMARK_MCP_HISTORY", raising=False)
     assert make_history() is None and history_middleware(None, "stdio") == []
-    monkeypatch.setenv("DATABASE_URL", "postgresql://x@localhost/x")
+    monkeypatch.setenv("DANMARK_MCP_HISTORY", str(tmp_path / "historik.sqlite"))
     assert len(history_middleware(make_history(), "stdio")) == 1
+
+
+def lookup(tool: str = "get_data", ok: bool = True) -> Lookup:
+    return Lookup("stdio", tool, {"table_id": "FOLK1A", "område": "Ærø"}, ok, "svar: æøå", 7, [{"kilde": "DMI", "fra_cache": False}])
+
+
+async def test_sqlite_creates_file_and_returns_newest_first(tmp_path: Path) -> None:
+    path = tmp_path / "ny mappe" / "historik.sqlite"
+    store = SqliteHistory(path)
+    assert await store.latest(5) == []
+    await store.save(lookup("første"))
+    await store.save(lookup("'); DROP TABLE opslag; --", ok=False))
+    rows = await SqliteHistory(path).latest(5)  # et nyt objekt: som efter en genstart
+    assert [(r["id"], r["vaerktoej"], r["status"]) for r in rows] == [(2, "'); DROP TABLE opslag; --", "fejl"), (1, "første", "ok")]
+    assert rows[1]["parametre"] == {"table_id": "FOLK1A", "område": "Ærø"}
+    assert rows[1]["kildekald"] == [{"kilde": "DMI", "fra_cache": False}]
+    assert rows[1]["svar"] == "svar: æøå" and rows[1]["tidspunkt"].endswith("+00:00")
+    assert len(await store.latest(1)) == 1
+    assert [p.name for p in path.parent.iterdir()] == ["historik.sqlite"]  # kun én fil at lægge i git
+
+
+async def test_sqlite_handles_simultaneous_writers(tmp_path: Path) -> None:
+    path = tmp_path / "historik.sqlite"
+    await asyncio.gather(*(SqliteHistory(path).save(lookup()) for _ in range(20)))
+    assert len(await SqliteHistory(path).latest(100)) == 20

@@ -1,7 +1,10 @@
 # Hele projektet på din egen computer:
 #   docker compose up --build -d     start (byg først, hvis noget er ændret)
 #   docker compose logs -f server    se, hvad serveren laver
-#   docker compose down              stop (databasen og cachen bliver gemt)
+#   docker compose down              stop
+#   docker compose run --rm test     kør alle tests
+#
+# Slettes alt i Docker, går intet tabt: koden og databasen ligger i denne mappe.
 name: danmark-mcp
 
 services:
@@ -25,34 +28,23 @@ services:
       - "127.0.0.1:8000:8000" # 127.0.0.1 = kun denne computer kan nå den
     environment:
       ALLOWED_HOSTS: localhost,127.0.0.1
-      # "db" er navnet på containeren nedenfor. Docker oversætter det til dens adresse.
-      DATABASE_URL: postgresql://danmark:${POSTGRES_PASSWORD:-kun-lokalt}@db:5432/danmark
+      DANMARK_MCP_HISTORY: /data/historik/historik.sqlite
     volumes:
-      - cache:/data/cache # gemte svar overlever, at containeren stoppes
-    depends_on:
-      db:
-        condition: service_healthy # vent, til databasen er klar
+      - ./data:/data/historik # databasen er filen data/historik.sqlite her i projektet
+      - cache:/data/cache # kopier af kildernes svar; hentes bare igen, hvis de bliver slettet
     restart: unless-stopped
 
-  # Databasen: husker hvert opslag i tabellen "opslag" (se db/)
-  db:
-    image: postgres:17-alpine
+  # Tests og hjælpescripts, så Python ikke skal installeres på computeren. Starter kun, når du beder om det.
+  test:
+    build:
+      context: .
+      target: test
+    image: danmark-mcp-test
+    profiles: [test]
     environment:
-      POSTGRES_USER: danmark
-      POSTGRES_DB: danmark
-      # Databasen har ingen åben port, så kun containerne her kan nå den.
-      # Sæt POSTGRES_PASSWORD i .env, før den første start, hvis du vil have din egen adgangskode.
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kun-lokalt}
+      VCR_RECORD: ${VCR_RECORD:-} # 1 = optag manglende kald fra de rigtige API'er
     volumes:
-      - db:/var/lib/postgresql/data
-      - ./db:/docker-entrypoint-initdb.d:ro # tabellerne, oprettes ved første start
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U danmark -d danmark"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-    restart: unless-stopped
+      - .:/projekt
 
 volumes:
   cache:
-  db:

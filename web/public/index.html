@@ -96,12 +96,12 @@
     </section>
 
     <section class="dele" aria-labelledby="dele-titel">
-      <h2 id="dele-titel">Tre containere, ét projekt</h2>
-      <p>En container er et program pakket sammen med alt, det skal bruge. Docker starter alle tre ud fra filen <code>compose.yaml</code>.</p>
+      <h2 id="dele-titel">To containere, ét projekt</h2>
+      <p>En container er et program pakket sammen med alt, det skal bruge. Docker starter dem begge ud fra filen <code>compose.yaml</code>.</p>
       <dl>
         <div><dt>web <span id="status-web" class="status" data-ok="true">kører</span></dt><dd>Viser denne side og sender dine klik videre til serveren.</dd><dd class="fil">Koden ligger i <code>web/public</code></dd></div>
         <div><dt>server <span id="status-server" class="status">tjekker</span></dt><dd>Selve projektet. Tager imod opslag fra Claude og fra siden her og henter tallene.</dd><dd class="fil">Koden ligger i <code>src/danmark_mcp</code></dd></div>
-        <div><dt>db <span id="status-db" class="status">tjekker</span></dt><dd>PostgreSQL-databasen. Kun serveren kan nå den.</dd><dd class="fil">Tabellen er beskrevet i <code>db</code></dd></div>
+        <div><dt>database <span id="status-db" class="status">tjekker</span></dt><dd>Ikke en container, men en almindelig fil (SQLite), som serveren skriver i. Den ligger i projektmappen, så den følger med i git.</dd><dd class="fil">Filen er <code>data/historik.sqlite</code></dd></div>
       </dl>
     </section>
 

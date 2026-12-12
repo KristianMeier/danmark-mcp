@@ -9,13 +9,13 @@ Du er en AI-assistent, der besvarer spørgsmål om danske offentlige data. Du f�
 **Kommandoen** (kør altid fra projektmappen `{PROJ}`; `--task` skal være id'et på den opgave, du arbejder på):
 
 ```bash
-cd "{PROJ}" && .venv/Scripts/python.exe -X utf8 eval/mcp_call.py --run eval/runs/{VARIANT} --variant {VARIANT} --task <id> <kommando>
+cd "{PROJ}" && docker compose run --rm -T test python eval/mcp_call.py --run eval/runs/{VARIANT} --variant {VARIANT} --task <id> <kommando>
 ```
 
 - `list`: viser serverens instruktioner og værktøjer. Kør den én gang, før den første opgave (brug `--task {FIRST}`).
 - `call <værktøj>`: kalder et værktøj. Argumenterne gives som JSON på stdin:
   ```bash
-  cd "{PROJ}" && .venv/Scripts/python.exe -X utf8 eval/mcp_call.py --run eval/runs/{VARIANT} --variant {VARIANT} --task t01 call <værktøj> <<'JSON'
+  cd "{PROJ}" && docker compose run --rm -T test python eval/mcp_call.py --run eval/runs/{VARIANT} --variant {VARIANT} --task t01 call <værktøj> <<'JSON'
   {"argument": "værdi"}
   JSON
   ```

@@ -8,7 +8,7 @@ En MCP-server, der giver AI-agenter adgang til danske offentlige data (Danmarks 
 
 ## Quickstart
 
-Kræver [uv](https://docs.astral.sh/uv/). Ingen nøgler eller konti er nødvendige.
+Ingen nøgler eller konti er nødvendige.
 
 ### Med Docker (anbefalet)
 
@@ -44,15 +44,21 @@ claude mcp add --transport http danmark http://localhost:8000/mcp
 
 Tre filer uden byggetrin i [`web/public/`](web/public/): `index.html`, `style.css` og `app.js`. Ret en fil, og genindlæs siden. Siden kalder `/mcp` ligesom Claude og læser historikken fra `/api/opslag`. Valget af værktøj er lagt fast på forhånd, så siden bruger ingen sprogmodel og kræver ingen nøgle. nginx viser filerne og sender kaldene videre til serveren ([`web/nginx.conf`](web/nginx.conf)).
 
-### Historik i PostgreSQL
+### Historik i SQLite
 
-`compose.yaml` starter også en database, som gemmer hvert værktøjskald i tabellen `opslag` (se [`db/`](db/)): tidspunkt, kanal (`http` eller `stdio`), værktøj, parametre, status, svar, varighed og hvilke kilder serveren spurgte. Se de seneste opslag:
+Hvert værktøjskald gemmes i tabellen `opslag` i filen `data/historik.sqlite`: tidspunkt, kanal (`http` eller `stdio`), værktøj, parametre, status, svar, varighed og hvilke kilder serveren spurgte. Tabellen er beskrevet i [`history.py`](src/danmark_mcp/history.py), som også opretter filen, hvis den mangler. Se de seneste opslag på hjemmesiden, eller åbn filen i f.eks. [DB Browser for SQLite](https://sqlitebrowser.org/).
+
+Filen ligger i projektmappen og ikke i Docker. Den overlever derfor, at alt i Docker bliver slettet, og den følger med i git:
 
 ```powershell
-docker compose exec db psql -U danmark -d danmark -c "SELECT id, vaerktoej, parametre, status, varighed_ms FROM opslag ORDER BY id DESC LIMIT 10"
+git pull                                             # før du går i gang på en computer
+git add data; git commit -m "Gem historik"; git push   # når du er færdig
 ```
 
-Databasen kan kun nås fra de andre containere. Er den nede, svarer serveren stadig, men op til 2 sekunder langsommere, og opslaget bliver ikke gemt. `docker compose down` beholder historikken; `docker compose down -v` sletter den. Uden Docker er historikken slået fra, medmindre `DATABASE_URL` er sat, og pakken er installeret med `danmark-mcp[history]`.
+- **Brug én computer ad gangen.** Git kan ikke flette to udgaver af en databasefil. Er der nye opslag på begge computere, må du vælge den ene.
+- **Repoet er offentligt**, så de opslag, du pusher, kan læses af alle. Fjern `data/historik.sqlite` fra git med `git rm --cached`, hvis du ikke vil have det.
+
+Kan filen ikke bruges, svarer serveren stadig, men opslaget bliver ikke gemt. Uden Docker er historikken slået fra, medmindre `DANMARK_MCP_HISTORY` peger på en fil.
 
 ### Installation med uvx (når pakken er på PyPI)
 
@@ -72,7 +78,9 @@ Claude Code:
 claude mcp add danmark -- uvx danmark-mcp
 ```
 
-### Fra kildekoden
+### Fra kildekoden uden Docker
+
+Kræver [uv](https://docs.astral.sh/uv/).
 
 ```powershell
 git clone https://github.com/KristianMeier/danmark-mcp
@@ -144,7 +152,7 @@ Med `--transport streamable-http` kører serveren stateless og svarer på `POST 
 
 **Forbehold:** én kørsel pr. design og én model. Agenterne løste 4-6 opgaver hver og kunne genbruge, hvad de havde lært i en tidligere opgave i samme pakke; pakkerne var ens på tværs af designs. Svarene kom fra de rigtige API'er med cache. Rådata ligger i [`eval/runs/`](eval/runs/) og den rettede opgørelse i [`eval/resultater.json`](eval/resultater.json).
 
-**Tests:** 89 består. Alle tests afspiller optagede API-svar og kalder ingen rigtige API'er.
+**Tests:** 91 består. Alle tests afspiller optagede API-svar og kalder ingen rigtige API'er.
 
 ## Værktøjer
 
@@ -217,13 +225,16 @@ Mente du: 751=Aarhus? Brug find_area_code('Aarhuus') for at finde koden.
 ## Udvikling og tests
 
 ```powershell
-uv run pytest                        # afspiller optagede API-svar
-$env:VCR_RECORD="1"; uv run pytest   # optager manglende kald fra de rigtige API'er
+docker compose run --rm test                                     # afspiller optagede API-svar
+docker compose run --rm -e VCR_RECORD=1 test                     # optager manglende kald fra de rigtige API'er
+docker compose run --rm test python scripts/build_area_codes.py  # kør et hjælpescript
 ```
+
+Alt kører i Docker, så der skal ikke installeres Python, og der bliver ikke efterladt filer i mappen. Er `pyproject.toml` eller `uv.lock` ændret, så byg først igen med `docker compose build test`.
 
 - `tests/cassettes/` indeholder optagede svar. De er beskåret: Statistikbankens emnetræ til to hovedemner, DST-medarbejderes kontaktoplysninger er fjernet, og DMI's stationslister er skåret ned til aktive danske stationer.
 - `scripts/build_area_codes.py` genbygger kommunelisten (`src/danmark_mcp/data/omraader.json`) fra Statistikbanken og DMI.
-- Hvis `UV_INDEX_URL` peger på en mirror, der ikke kan nås: `$env:UV_INDEX_URL="https://pypi.org/simple"; uv sync`.
+- Uden Docker: `uv run pytest`. Peger `UV_INDEX_URL` på en mirror, der ikke kan nås, så kør først `$env:UV_INDEX_URL="https://pypi.org/simple"; uv sync`.
 
 ## Hvad jeg har lært om værktøjsdesign
 
@@ -247,6 +258,7 @@ $env:VCR_RECORD="1"; uv run pytest   # optager manglende kald fra de rigtige API
 - **pytest-asyncio og MCP-klienten (anyio) virker ikke sammen i fixtures** ("cancel scope in a different task"). Skiftet til anyios pytest-plugin.
 - **De optagede API-svar indeholdt navne og telefonnumre på DST-medarbejdere.** Fjernet før commit; optagelserne beskæres nu automatisk.
 - **Lange stier på Windows:** i en dyb projektmappe kunne en fil i `jsonschema_specifications` ikke pakkes ud i `.venv`. Flyt projektet til en kort sti, hvis du ser `FileNotFoundError` fra `jsonschema`.
+- **Historikken lå først i PostgreSQL i et Docker-volume** og forsvandt, da alt i Docker blev slettet. Nu er den en SQLite-fil i projektmappen: én container og én pakke mindre, og den følger med mellem computere.
 
 ## Kendte begrænsninger
 

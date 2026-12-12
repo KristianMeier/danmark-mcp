@@ -1,7 +1,8 @@
-"""Historik: gemmer hvert værktøjskald i PostgreSQL, når `DATABASE_URL` er sat.
+"""Historik: gemmer hvert værktøjskald i en SQLite-fil, når `DANMARK_MCP_HISTORY` peger på en.
 
-Historikken er et ekstra lag. Er databasen nede, får klienten stadig sit svar; opslaget bliver bare
-ikke gemt, og serveren skriver en advarsel i loggen. Tabellen oprettes af filerne i `db/`.
+SQLite er en database i én almindelig fil, så den kan ligge i projektmappen og følge med i git.
+Historikken er et ekstra lag. Kan filen ikke bruges, får klienten stadig sit svar; opslaget bliver bare
+ikke gemt, og serveren skriver en advarsel i loggen.
 """
 
 from __future__ import annotations
@@ -10,8 +11,13 @@ import asyncio
 import json
 import logging
 import os
+import sqlite3
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any, Literal, Protocol
 
 from mcp.server.context import CallNext, HandlerResult, ServerMiddleware, ServerRequestContext
@@ -20,16 +26,31 @@ from mcp.types import CallToolResult
 from danmark_mcp.shared import trace
 
 log = logging.getLogger("danmark_mcp")
-SAVE_TIMEOUT = 2.0
+SAVE_TIMEOUT = 2.0  # så længe venter klienten højst på historikken
+BUSY_TIMEOUT = 10.0  # så længe venter selve skrivningen, hvis en anden proces (f.eks. Claude-appens) skriver
 Channel = Literal["http", "stdio"]
 
+# Én række = ét opslag, som en AI (eller du) har lavet gennem serveren.
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS opslag (
+    id          INTEGER PRIMARY KEY,            -- nummer, som databasen selv tæller op
+    tidspunkt   TEXT    NOT NULL,               -- UTC, f.eks. 2026-12-12T13:10:43+00:00
+    kanal       TEXT    NOT NULL CHECK (kanal IN ('http', 'stdio')), -- hvordan klienten er forbundet
+    vaerktoej   TEXT    NOT NULL,               -- f.eks. get_data
+    parametre   TEXT    NOT NULL DEFAULT '{}',  -- JSON, f.eks. {"table_id": "FOLK1A", ...}
+    status      TEXT    NOT NULL CHECK (status IN ('ok', 'fejl')),
+    svar        TEXT    NOT NULL DEFAULT '',    -- den tekst, AI'en fik tilbage
+    varighed_ms INTEGER NOT NULL CHECK (varighed_ms >= 0),
+    kildekald   TEXT    NOT NULL DEFAULT '[]'   -- JSON: hvilke kilder serveren spurgte, og om svaret lå i cachen
+)
+"""
 INSERT = """
-INSERT INTO opslag (kanal, vaerktoej, parametre, status, svar, varighed_ms, kildekald)
-VALUES ($1, $2, $3::jsonb, $4, $5, $6, $7::jsonb)
+INSERT INTO opslag (tidspunkt, kanal, vaerktoej, parametre, status, svar, varighed_ms, kildekald)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 """
 LATEST = """
 SELECT id, tidspunkt, kanal, vaerktoej, parametre, status, svar, varighed_ms, kildekald
-FROM opslag ORDER BY id DESC LIMIT $1
+FROM opslag ORDER BY id DESC LIMIT ?
 """
 
 
@@ -50,42 +71,49 @@ class HistoryStore(Protocol):
     async def latest(self, limit: int) -> list[dict[str, Any]]: ...
 
 
-class PostgresHistory:
-    def __init__(self, url: str) -> None:
-        self.url = url
-        self._pool: Any = None
-        self._lock = asyncio.Lock()
+class SqliteHistory:
+    """Åbner filen på ny ved hvert kald, så `git pull` kan skifte den ud, mens serveren kører."""
 
-    async def _get_pool(self) -> Any:
-        async with self._lock:
-            if self._pool is None:
-                import asyncpg  # kun nødvendig med historik: pip install danmark-mcp[history]
+    def __init__(self, path: str | Path) -> None:
+        self.path = Path(path)
 
-                self._pool = await asyncpg.create_pool(self.url, min_size=0, max_size=5, timeout=SAVE_TIMEOUT)
-            return self._pool
+    @contextmanager
+    def _open(self) -> Iterator[sqlite3.Connection]:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(self.path, timeout=BUSY_TIMEOUT)
+        try:
+            conn.row_factory = sqlite3.Row
+            with conn:  # gemmer ændringerne samlet, eller slet ikke hvis noget fejler
+                conn.execute(SCHEMA)
+                yield conn
+        finally:
+            conn.close()
 
-    async def save(self, lookup: Lookup) -> None:
-        pool = await self._get_pool()
-        # Værdierne sendes som parametre ($1, $2 ...) og aldrig sat ind i SQL-teksten (SQL injection).
-        # PostgreSQL kan ikke gemme NUL-tegn i tekst.
-        await pool.execute(
-            INSERT,
+    def _save(self, lookup: Lookup) -> None:
+        row = (
+            datetime.now(UTC).isoformat(),
             lookup.channel,
-            lookup.tool.replace("\x00", ""),
-            json.dumps(lookup.arguments, ensure_ascii=False).replace("\\u0000", ""),
+            lookup.tool,
+            json.dumps(lookup.arguments, ensure_ascii=False),
             "ok" if lookup.ok else "fejl",
-            lookup.answer.replace("\x00", ""),
+            lookup.answer,
             lookup.ms,
             json.dumps(lookup.sources, ensure_ascii=False),
         )
+        with self._open() as conn:
+            conn.execute(INSERT, row)  # værdierne sendes ved siden af SQL-teksten (?), aldrig inde i den (SQL injection)
+
+    def _latest(self, limit: int) -> list[dict[str, Any]]:
+        with self._open() as conn:
+            rows = conn.execute(LATEST, (limit,)).fetchall()
+        return [dict(r) | {"parametre": json.loads(r["parametre"]), "kildekald": json.loads(r["kildekald"])} for r in rows]
+
+    # sqlite3 blokerer, mens den læser og skriver, så arbejdet sker i en tråd ved siden af serveren
+    async def save(self, lookup: Lookup) -> None:
+        await asyncio.to_thread(self._save, lookup)
 
     async def latest(self, limit: int) -> list[dict[str, Any]]:
-        pool = await self._get_pool()
-        rows = await pool.fetch(LATEST, limit, timeout=SAVE_TIMEOUT)
-        return [
-            dict(r) | {"tidspunkt": r["tidspunkt"].isoformat(), "parametre": json.loads(r["parametre"]), "kildekald": json.loads(r["kildekald"])}
-            for r in rows
-        ]
+        return await asyncio.to_thread(self._latest, limit)
 
 
 class HistoryMiddleware(ServerMiddleware[Any]):
@@ -125,10 +153,10 @@ def read_result(result: Any) -> tuple[bool, str]:
     return True, ""
 
 
-def make_history() -> PostgresHistory | None:
-    """None uden `DATABASE_URL`, så serveren virker uden database."""
-    url = os.environ.get("DATABASE_URL", "").strip()
-    return PostgresHistory(url) if url else None
+def make_history() -> SqliteHistory | None:
+    """None uden `DANMARK_MCP_HISTORY`, så serveren virker uden database."""
+    path = os.environ.get("DANMARK_MCP_HISTORY", "").strip()
+    return SqliteHistory(path) if path else None
 
 
 def history_middleware(store: HistoryStore | None, channel: Channel) -> list[ServerMiddleware[Any]]:

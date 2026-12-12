@@ -1,0 +1,2 @@
+# Databasen er ikke tekst: git må ikke ændre linjeskift i den eller forsøge at flette den
+*.sqlite binary
